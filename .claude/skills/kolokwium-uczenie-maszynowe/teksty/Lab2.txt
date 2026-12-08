@@ -1,0 +1,484 @@
+===== Laboratorium.pdf STRONA 12 =====
+       Materiały do przedmiotu:
+         UCZENIE MASZYNOWE
+Laboratorium nr 2. Przygotowanie danych
+         uczenia maszynowego
+
+
+
+                                                        Autorzy:
+                                        mgr inż. Kinga Chwaleba
+         dr hab. inż. Maria Skublewska-Paszkowska, prof. uczelni
+
+
+
+
+    Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+  FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+  "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 13 =====
+Spis treści
+Wprowadzenie, tematyka zajęć ---------------------------------------------------------- 14
+Cel laboratorium ------------------------------------------------------------------------ 19
+Ćwiczenia samodzielne ---------------------------------------------------------------- 23
+Pytania pomocnicze-------------------------------------------------------------------- 23
+Podsumowanie --------------------------------------------------------------------------24
+Literatura -------------------------------------------------------------------------------24
+
+
+
+
+              Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+            FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+            "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 14 =====
+                 Wprowadzenie, tematyka zajęć
+Uczenie maszynowe (ang. Machine Learning) to podzbiór sztucznej inteligencji,
+który udostępnia komputerom możliwość uczenia się bez konieczności ich
+jawnego programowania [1]. Stanowi ono podstawę wielu systemów
+wykorzystywanych w codziennym życiu, takich jak filtry spamu, optyczne
+rozpoznawanie znaków czy przetwarzanie języka naturalnego [2].
+Proces tworzenia projektów związanych z uczeniem maszynowym składa się
+z kilku etapów, które można odpowiednio modyfikować w zależności od potrzeb:
+    1. Zdefiniowanie problemu.
+    2. Zebranie danych.
+    3. Analiza danych.
+    4. Przetwarzanie danych.
+    5. Wybór modelu/i uczenia maszynowego i wytrenowanie go.
+    6. Testowanie wybranego modelu/i uczenia maszynowego.
+    7. Optymalizacja wybranego modelu/i uczenia maszynowego.
+    8. Przedstawienie opracowanego rozwiązania.
+    9. Wdrożenie rozwiązania do wybranego systemu oraz jego dalsze
+       monitorowanie i utrzymanie.
+Jednym z kluczowych elementów związanych z procesem tworzenia modeli
+uczenia maszynowego jest analiza i przetwarzanie danych, ponieważ jakość
+danych wejściowych bezpośrednio wpływa na skuteczność działania algorytmów
+uczenia maszynowego. Dane, które są używane w projektach, często zawierają
+brakujące wartości, duplikaty oraz obserwacje odstające. To może obniżyć jakość
+późniejszych modeli, dlatego też należy dane wejściowe podać dokładnej analizie
+i ewentualnemu przetwarzaniu.
+Proces analizy i przetwarzania danych przechowywanych w plikach CSV można
+podzielić na następujące etapy:
+    1. Wczytanie zbioru danych:
+           a. Import danych z plików CSV.
+           b. Analiza struktury danych pod względem liczby rekordów, liczby cech
+              oraz typu danych każdej kolumny. Można wyodrębnić:
+                  i. Zmienne numeryczne (ilościowe) – reprezentujące numeryczne
+                     wartości, np. wiek, wzrost, dochód czy temperatura.
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 15 =====
+             ii. Zmienne kategoryczne (jakościowe) – reprezentujące wartości
+                 dyskretne, które dzielą badane obiekty na konkretne grupy,
+                 kategorie czy klasy, np. kolor, płeć, kraj.
+      c. Wyznaczenie podstawowych statystyk tj. średnia, mediana, minimum,
+         maksimum, odchylenie standardowe
+2. Analiza jakości danych może obejmować następujące elementy:
+      a. Identyfikacja brakujących wartości, czyli komórek, które są puste lub
+         które mogą być oznaczone jako NaN czy None.
+      b. Identyfikacja duplikatów, czyli takich samych rekordów
+         występujących w zbiorze więcej niż jeden raz.
+      c. Identyfikacja niespójności danych, czyli np. różne formaty zapisu dat
+         czy wartości numerycznych, literówki.
+      d. Identyfikacja wartości odstających, czyli obserwacji, które znacząco
+         różnią się od pozostałych danych.
+3. Metody uzupełniania brakujących danych:
+      a. Usuwanie rekordów – zazwyczaj jest wykorzystywane w przypadku,
+         gdy braków jest niewiele.
+      b. Uzupełnianie średnią – wybierane w przypadku danych liczbowych
+         o normalnym rozkładzie bez wartości odstających lub z niewielką
+         liczbą wartości odstających oraz dla danych ciągłych.
+      c. Uzupełnianie medianą – wybierane w przypadku danych, które
+         zawierają inne rozkłady lub dużo wartości odstających. Mediana jak
+         że obrazuje wartość środkową, mają na nią mniejszy wpływ wartości
+         odstające.
+      d. Uzupełnianie najczęściej występującą wartością – wybierane
+         w przypadku danych kategorycznych.
+4. Kodowanie danych kategorycznych – jest to ważny element przetwarzania
+   danych, ponieważ algorytmy pracują na danych numerycznych. Najczęściej
+   wykorzystywane są następujące techniki kodowania:
+      a. Label Encoding – każdej kategorii przypisywana jest osobna liczba
+         (Tabela I). Rozwiązanie to ma wadę, ponieważ model może uznać, że
+         występuje hierarchia bądź kolejność między kategoriami.
+
+
+
+
+         Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+       FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+       "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 16 =====
+Tabela 1. Przykład kodowania typu Label Encoding
+ Kolor                                       Kod
+ Żółty                                       0
+ Zielony                                     1
+ Czerwony                                    2
+ Niebieski                                   3
+           b. One-Hot Encoding – dla każdej kategorii tworzona jest dodatkowa
+              kolumna, gdzie są przechowywane wartości 0 lub 1 w zależności od
+              tego, czy wcześniej w danej komórce była określona wartość. Dzięki
+              temu rodzajowi kodowania nie ma problemu występowania sztucznej
+              hierarchii bądź kolejności między kategoriami. Jednak w przypadku
+              większej liczby danych kategorialnych o wysokiej liczbie unikalnych
+              grup może prowadzić do niepotrzebnego wzrostu wymiarowości.
+Tabela 2. Przykład kodowania typu One-Hot Encoding
+ Kolor             Żółty             Zielony        Czerwony         Niebieski
+ Żółty             1                 0              0                0
+ Zielony           0                 1              0                0
+ Czerwony          0                 0              1                0
+ Niebieski         0                 0              0                1
+   5. Skalowanie danych – jest wykorzystywane w przypadku danych
+       numerycznych, gdyż cechy mogą mieć różne zakresy. Jest kluczowe, żeby
+       wartości liczbowe były w podobnych zakresach, ponieważ model może
+       preferować cechy o większych wartościach. Najczęściej stosowane są
+       następujące techniki skalowania to:
+        a. Skalowanie Min-Max – dane przekształcane są do zakresu 0-1 według
+            wzoru nr 1, gdzie 𝑥 to przekształcana wartość, 𝑚𝑖𝑛 to najmniejsza
+            wartość znajdująca się w danej kolumnie, a 𝑚𝑎𝑥 największa.
+                                           (𝑥−min)
+                                     𝑧=                                         (1)
+                                          (max−min)
+       b. Standaryzacja Z-score – dane przekształcane są tak, a by każda cecha
+          miała średnią równą 0 i odchylenie standardowe równe 1, dzięki czemu
+          wartości stają się porównywalne. Wykorzystywany jest wzór nr 2, gdzie
+          𝑥 to przekształcana wartość, ś𝑟𝑒𝑑𝑛𝑖𝑎 to wartość średniej w danej
+          kolumnie, a 𝑜𝑑𝑐ℎ𝑦𝑙𝑒𝑛𝑖𝑒_𝑠𝑡𝑎𝑛𝑑𝑎𝑟𝑑𝑜𝑤𝑒 to odchylenie standardowe.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 17 =====
+                                     (𝑥−średnia)
+                           𝑧 = odchylenie_standardowe                       (2)
+6. Wykrywanie wartości odstających – jest ważnym elementem przetwarzania
+   danych wejściowych, ponieważ wartości odstające, czyli wartości znacząco
+   różniące się od pozostałych, mogą obniżać skuteczność modeli uczenia
+   maszynowego. Najpopularniejszymi metodami wykrywania wartości
+   odstających jest przedstawienie danych na wykresie pudełkowym,
+   histogramie lub metoda IGR (Interquartile Range). W zależności od tego czy
+   wartości odstające reprezentują wartości rzeczywiste lub np. błędy
+   w pomiarach mogą być one usunięte, zastąpione lub pozostawione (jeśli są
+   poprawne).
+7. Selekcja cech – polega na wybraniu tych cech, które są kluczowe dla modelu
+   w celu osiągnięcia lepszej skuteczności:
+      a. Należy wyznaczyć:
+              i. Zmienną zależną (Y) – zmienna będąca przedmiotem badania,
+                 która jest obserwowanym lub mierzonym wynikiem
+                 eksperymentu, może ulec zmianie w odpowiedzi na
+                 modyfikacje dokonane w zmiennej niezależnej, np. wynik
+                 egzaminu.
+             ii. Zmienną niezależną (X) – zakładana przyczyna lub celowo
+                 zmieniany element w eksperymencie, uważa się, że ta zmienna
+                 wpływa na zmienną zależną, np. wiek.
+      b. Znaczenie liczby cech – zbyt duża liczba cech może wpływać na czas
+          trenowania modelu, zwiększać zużycie pamięci lub powodować
+          występowanie zjawiska przeuczenia (overfittingu), czyli sytuacji, gdy
+          model prezentuje dobre wyniki na danych treningowych, ale słabiej na
+          zbiorze testowym.
+      c. Korelacja między zmiennymi – polega na wyznaczeniu korelacji
+         między zmiennymi, ponieważ spośród cech dwóch silnie
+         skorelowanych może się okazać, że jedną z nich można usunąć.
+         Wykorzystuje się do tego macierz korelacji.
+      d. Usuwanie cech nadmiarowych – takich, które są mało istotne
+          z punktu widzenia modelu (np. numer PESEL czy numer
+          identyfikacyjny), silnie skorelowane, zawierające dużo braków danych
+          lub wartości odstających.
+
+
+
+
+         Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+       FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+       "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 18 =====
+    8. Podział danych na:
+          a. Zbiór treningowy – jest wykorzystywany do trenowania modelu
+              (najczęściej 80% danych).
+          b. Zbiór testowy – jest wykorzystywany do strojenia parametrów modelu
+              (najczęściej 10% danych).
+          c. Zbiór walidacyjny – jest wykorzystywany do końcowej oceny jakości
+              modelu (najczęściej 10% danych).
+          d. W niektórych przypadkach podział danych odbywa się tylko na zbiory
+              treningowe i testowe (najczęściej w proporcjach 80% do 20%).
+Trenowanie modelu to proces uczenia modelu na podstawie danych treningowych.
+W jego trakcie model dostosowuje swoje parametry tak, aby jak najlepiej
+odwzorować zależności występujące w danych i minimalizować błąd predykcji.
+Natomiast procesem testowania modelu można nazwać etap oceny jakości
+wytrenowanego modelu na podstawie danych testowych. Proces ten pozwala
+określić zdolność modelu do poprawnego przewidywania wyników dla nowych,
+nieznanych wcześniej danych.
+Jednymi z wyzwań związanymi z tworzeniem modeli uczenia maszynowego są
+zjawiska przeuczenia (ang. overfitting) i niedouczenia (ang. underfitting) modelu.
+Overfitting – sytuacja, gdy model prezentuje dobre wyniki na danych treningowych,
+ale słabiej na zbiorze testowym. Występuje, gdy model jest zbyt złożony
+w odniesieniu do zaszumienia danych treningowych. Jednymi z rozwiązań, które
+mogą zapobiec tej sytuacji może być np.:
+    • Uproszczenie modelu (m.in. poprzez zmniejszenie atrybutów danych
+       treningowych), zwiększenie ilości danych treningowych
+    • Zmniejszenie zaszumienia danych treningowych (m.in, poprzez usunięcie
+       wartości odstających).
+Underfitting – sytuacja będąca przeciwnością overfittingu, która występuje, gdy
+model jest zbyt prosty i nie jest w stanie nauczyć się podstawowej struktury
+danych. Model, w którym zachodzi sytuacja underfittingu prezentuje
+niezadowalające wyniki zarówno na zbiorze treningowym, jak i testowym. Sytuacja
+ta może być rozwiązana np. poprzez wybór modelu z większą liczbą parametrów.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 19 =====
+                                  Cel laboratorium
+Głównym celem laboratorium jest zapoznanie z metodami analizy i przygotowania
+danych z wykorzystaniem bibliotek Pandas, NumPy, Matplotlib oraz Scikit-learn,
+obejmującymi analizę jakości danych, uzupełnianie braków, kodowanie zmiennych
+oraz skalowanie cech. Po zakończeniu laboratorium student będzie potrafił
+analizować i przygotowywać dane do procesu uczenia maszynowego, wykonując
+ich wstępne przetwarzanie, selekcję cech oraz podział na zbiory treningowe,
+walidacyjne i testowe.
+
+                            Instrukcja laboratoryjna
+Ćwiczenie nr 1
+Korzystając z pliku „titanic.csv” przeprowadź etapy analizy i przetwarzania danych
+dotyczących pasażerów statku Titanic. Wykonaj projekt w środowisku Jupyter
+Notebook. Zastosuj polecenia podane poniżej:
+   1. Zaimportuj biblioteki NumPy, Pandas, Matplotlib i Scikit-learn [3].
+   2. Wczytaj dane z pliku „titanic.csv” do ramki danych.
+   3. Przeprowadź analizę danych wykorzystując metody pochodzące z biblioteki
+      Pandas takie jak head(), info() i describe():
+         o Wyświetl pierwsze 5 wierszy.
+         o Wyświetl podstawowe informacje o zbiorze
+   4. Przeanalizuj brakujące dane:
+         o Sprawdź liczbę brakujących wartości w każdej kolumnie.
+df.isnull().sum()
+          Uzupełnij brakujące wartości:
+           o
+             ▪ W kolumnie „Age” medianą.
+df["Age"] = df["Age"].fillna(df["Age"].median())
+               W kolumnie „Embarked” najczęściej występującą wartością.
+                    ▪
+df["Embarked"] =
+df["Embarked"].fillna(df["Embarked"].mode()[0])
+       o Ze względu na dużą liczbę braków danych usuń kolumnę „Cabin”.
+df = df.drop(columns=["Cabin"])
+df.isnull().sum()
+  5. Przeprowadź kodowanie danych kategorycznych:
+        o Stosując Label Encoding dla kolumny „Sex”.
+
+
+
+
+                 Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+               FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+               "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 20 =====
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler,
+StandardScaler
+
+le = LabelEncoder()
+df["Sex"] = le.fit_transform(df["Sex"])
+df.head()
+         oStosując One-Hot Encoding dla kolumny Embarked.
+df = pd.get_dummies(df, columns=["Embarked"], dtype=int)
+df.head()
+  6. Przeprowadź skalowanie danych:
+        o Wykonując normalizację Min-Max dla kolumn Age i Fare.
+minmax = MinMaxScaler()
+
+df_minmax = df.copy()
+df_minmax[["Age", "Fare"]] =
+minmax.fit_transform(df_minmax[["Age", "Fare"]])
+
+df_minmax[["Age", "Fare"]].describe()
+df_minmax.head()
+         oWykonując standaryzację Z-score dla tych samych kolumn.
+standard = StandardScaler()
+
+df_standard = df.copy()
+df_standard[["Age", "Fare"]] =
+standard.fit_transform(df_standard[["Age", "Fare"]])
+
+df_standard[["Age", "Fare"]].describe()
+df_standard.head()
+         oPorównaj otrzymany rozkład danych.
+plt.figure(figsize=(10,4))
+plt.subplot(1,2,1)
+plt.hist(df_minmax["Fare"], bins=20)
+
+plt.subplot(1,2,2)
+plt.hist(df_standard["Fare"], bins=20)
+
+
+
+
+               Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+             FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+             "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 21 =====
+plt.show()
+
+plt.figure(figsize=(10,4))
+plt.subplot(1,2,1)
+plt.hist(df_minmax["Age"], bins=20)
+
+plt.subplot(1,2,2)
+plt.hist(df_standard["Age"], bins=20)
+
+plt.show()
+  7. Przeprowadź wykrywanie wartości odstających:
+        o Utwórz wykres pudełkowy dla kolumny Fare.
+plt.figure(figsize=(6,4))
+plt.boxplot(df["Fare"])
+plt.show()
+         oZidentyfikuj wartości odstające dla tej samej kolumny metodą IQR.
+Q1 = df["Fare"].quantile(0.25)
+Q3 = df["Fare"].quantile(0.75)
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+outliers = df[(df["Fare"] < lower) | (df["Fare"] > upper)]
+outliers.head()
+         oNarysuj histogram dla kolumny „Fare”.
+plt.figure(figsize=(6,4))
+plt.hist(df["Fare"], bins=20)
+plt.show()
+  8. Dokonaj selekcji najważniejszych cech:
+        o Wyznaczając korelację między cechami.
+corr = df.select_dtypes(include=np.number).corr()
+corr
+
+plt.figure(figsize=(10,8))
+plt.imshow(corr, cmap="coolwarm", interpolation="nearest")
+plt.colorbar()
+
+
+
+
+               Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+             FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+             "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 22 =====
+plt.xticks(range(len(corr.columns)), corr.columns,
+rotation=90)
+plt.yticks(range(len(corr.columns)), corr.columns)
+plt.tight_layout()
+plt.show()
+         oWyznacz zmienne zależne i niezależne.
+X = df.drop(columns=["Survived", "Name", "Ticket",
+"PassengerId"])
+X = X.select_dtypes(include=[np.number])
+
+y = df["Survived"]
+         oWybierając najlepsze cechy i usuwając zbędne kolmny.
+from sklearn.feature_selection import SelectKBest, f_classif
+
+selector = SelectKBest(score_func=f_classif, k=5)
+X_selected = selector.fit_transform(X, y)
+selected_features = X.columns[selector.get_support()]
+selected_features
+final_df = pd.concat([pd.DataFrame(X_selected,
+columns=selected_features), y.reset_index(drop=True)], axis=1)
+X = final_df.drop(columns=["Survived"])
+y = final_df["Survived"]
+  9. Podziel otrzymany zbiór danych na zbiory: treningowy i testowy w
+     proporcjach 8:2.
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+
+
+
+               Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+             FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+             "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 23 =====
+                        Ćwiczenia samodzielne
+Ćwiczenie nr 1
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące analizę oraz przetwarzanie danych zawierających informacje
+o pacjentach w celu określenia, czy dany pacjent znajduje się w grupie ryzyka
+wystąpienia udaru mózgu w przyszłości. Utwórz nowy notebook Jupyter
+i, korzystając z komórek typu Code oraz Markdown, przeprowadź analizę
+i przygotowanie danych z wykorzystaniem poznanych na zajęciach metod
+i narzędzi. Analizowane dane znajdują się w pliku „stroke-dataset.csv” [4]. Każdy
+wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające najważniejsze etapy analizy, zastosowane
+metody oraz uzyskane rezultaty.
+Ćwiczenie nr 2
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące analizę oraz przetwarzanie danych dotyczących jakości wody w celu
+określenia, czy dana próbka wody nadaje się do spożycia. Utwórz nowy notebook
+Jupyter i, korzystając z komórek typu Code oraz Markdown, przeprowadź analizę
+i przygotowanie danych z wykorzystaniem poznanych na zajęciach metod
+i narzędzi. Analizowane dane znajdują się w pliku „water-potability.csv” [5]. Każdy
+wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające najważniejsze etapy analizy, zastosowane
+metody oraz uzyskane rezultaty.
+
+                           Pytania pomocnicze
+   1. Dlaczego etapy analizy i przetwarzania danych są kluczowe w procesie
+      uczenia maszynowego?
+   2. Co składa się na analizę danych?
+   3. Co składa się na przetwarzanie danych?
+   4. Czym różni się Label Encoding od One-Hot Encodingu?
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 24 =====
+   5. Dlaczego skalowanie danych numerycznych może znacząco poprawić
+      działanie modelu uczenia maszynowego? Jakie działania można wykonać
+      w celu przeskalowania danych?
+   6. Dlaczego tak ważne jest wybranie odpowiednich cech do zbioru, który będzie
+      wykorzystywany w procesie trenowania?
+
+                                Podsumowanie
+Podczas laboratorium studenci poznali podstawowe metody przygotowania danych
+do analizy i uczenia maszynowego, obejmujące wczytywanie, przetwarzanie,
+kodowanie, skalowanie oraz obsługę brakujących i odstających wartości.
+
+                                    Literatura
+[1] Samuel A. L., Some Studies in Machine Learning Using the Game of Checkers,
+IBM Journal of Research and Development, vol. 3, no. 3, 1959, pp. 210–229.
+[2] Géron A., Uczenie maszynowe z użyciem scikit-learn i TensorFlow, wyd. O’Reilly,
+pp. 77–86.
+[3] Dokumentacja biblioteki scikit-learn, https://scikit-learn.org/stable/ [dostępne:
+07.07.2026].
+[4] Zbiór „Stroke Prediction Dataset”,
+https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset
+[dostępne: 07.07.2026].
+[5] Zbiór „Water Quality”, https://www.kaggle.com/datasets/adityakadiwal/water-
+potability [dostępne: 07.07.2026].
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+

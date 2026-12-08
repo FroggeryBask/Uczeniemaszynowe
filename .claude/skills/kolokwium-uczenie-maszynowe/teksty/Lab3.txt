@@ -1,0 +1,689 @@
+===== Laboratorium.pdf STRONA 25 =====
+         Materiały do przedmiotu:
+          UCZENIE MASZYNOWE
+Laboratorium nr 3. Ekstrakcja cech z danych
+              różnego typu
+
+
+
+                                                        Autorzy:
+                                        mgr inż. Kinga Chwaleba
+         dr hab. inż. Maria Skublewska-Paszkowska, prof. Uczelni
+
+
+
+
+     Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+   FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+   "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 26 =====
+Spis treści
+Wprowadzenie, tematyka zajęć ----------------------------------------------------------27
+Cel laboratorium ----------------------------------------------------------------------- 30
+Instrukcja laboratoryjna ---------------------------------------------------------------- 30
+Ćwiczenia samodzielne ---------------------------------------------------------------- 38
+Pytania pomocnicze--------------------------------------------------------------------- 41
+Podsumowanie -------------------------------------------------------------------------- 41
+Literatura ------------------------------------------------------------------------------- 41
+
+
+
+
+              Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+            FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+            "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 27 =====
+                  Wprowadzenie, tematyka zajęć
+Kluczowym elementem przygotowania danych dla modelu uczenia maszynowego
+jest ekstrakcja danych, która polega na wyodrębnieniu z danych najważniejszych
+informacji z punktu widzenia modelu [1]. Dzięki temu można zwiększyć
+skuteczność naszego modelu, jednocześnie skracając czas trenowania.
+Dodatkowo zmniejsza się liczba przetwarzanych danych i ogranicza się ryzyko
+przeuczenia. Kluczowe cechy mogą być wyodrębniane z różnych typów danych.
+Dane tabelaryczne przechowują informacje w formie tabel z wierszami
+i kolumnami. Mogą to być różne rodzaje danych, np. dane klientów banku czy
+pacjentów. W niektórych przypadkach z istniejących cech można wyodrębnić nowe,
+które będą wnosiły więcej przydatnych informacji dla modelu. Jako przykład
+można wymienić:
+    1. Wyliczanie wskaźnika BMI (Body Mass Index) z wagi i wzrostu.
+    2. Wyliczanie wieku na podstawie daty urodzenia.
+    3. Tworzenie grup wiekowych.
+    4. Przypisywanie kraju do obszaru geograficznego/kontynentu.
+    5. Wyliczanie dochodu na jednego członka rodziny.
+Dane tekstowe nie mogą być wykorzystywane bezpośrednio przez większość
+modeli uczenia maszynowego. Należy najpierw przekształcić odpowiednio tekst do
+postaci numerycznej. Przetwarzanie Języka Naturalnego (Natural Language
+Processing, NLP) to część sztucznej inteligencji, która skupia się na umożliwieniu
+komputerom rozumienia tekstu i mówionego języka w sposób podobny do
+ludzkiego. Obejmuje rozwijanie algorytmów i modeli, które pozwalają komputerom
+rozumieć, interpretować i generować język ludzki, zarówno w formie pisemnej, jak
+i mówionej.
+Do przetwarzania języka naturalnego można wykorzystać np. pakiet dostępny
+w języku Python o nazwie NLTK (Natural Language Toolkit) [1]. Należy pamiętać, że
+wiele danych, które można poddać analizie, to dane niestrukturalne zawierające
+czytelny dla ludzi tekst. Dlatego najpierw należy na nich wykonać przetwarzanie
+tekstu. Wśród etapów, które składają się na ten proces można wyróżnić m.in.:
+    1. Tokenizacja (tokenization) – dzięki tej technice można wygodnie podzielić
+       tekst na słowa lub zdania. Pozwala to pracować z mniejszymi fragmentami
+       tekstu, które są wciąż stosunkowo spójne i znaczące nawet poza
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 28 =====
+       kontekstem reszty tekstu. To pierwszy krok w przekształcaniu danych
+       niestrukturalnych w dane strukturalne, co ułatwia ich analizę. Na przykład:
+       „Ala ma kota”, a po tokenizacji: ["Ala", "ma", "kota"]
+   2. Stemming – to redukowanie słów do ich rdzenia, który stanowi główną
+       część słowa. Na przykład słowa „pomagający” i „pomocnik” mają wspólny
+       rdzeń "pomoc". Stemming pozwala skupić się na podstawowym znaczeniu
+       słowa, z pominięciem wszystkich szczegółów dotyczących jego użycia.
+   3. Lematyzacja (lemmatization) – polega na redukowaniu słów do ich
+       podstawowego znaczenia, ale dostarcza pełne, sensowne słowo w języku
+       angielskim, które może istnieć samodzielnie, zamiast tylko fragmentu
+       słowa.
+   4. Usuwanie słów-stop (stop-words removal) – to technika, która polega na
+       wyznaczeniu słów, które chcemy zignorować podczas analizy, dlatego
+       najpierw trzeba je odfiltrować z tekstu podczas jego przetwarzania. Są to
+       m.in. bardzo często używane słowa, takie jak „w”, „jest” i „na”, ponieważ
+       same w sobie nie dodają dużo znaczenia do tekstu.
+Pomimo tego że obrazy składają się z pikseli, ich bezpośrednie wykorzystanie
+może być często uznawane za nieefektywne. Dlatego też wyodrębnia się cechy,
+które opisują dany obraz. Wśród popularnych metod ekstrakcji cech z obrazu
+można wyróżnić:
+   1. Histogram kolorów – przedstawiający częstotliwość występowania danych
+       pikseli w obrazie, dzięki czemu można określić jasność obrazu czy rozkład
+       intensywności pikseli.
+   2. Wykrywanie krawędzi – wykorzystywane również do wykrywania obiektów
+       lub segmentacji obrazów. Algorytmy wykrywania krawędzi służą do
+       znajdowania miejsc, w których jasność obrazu gwałtownie się zmienia, co
+       zwykle wskazuje na granice obiektów lub różnych obszarów obrazu. Można
+       wymienić takie metody wykrywania krawędzi jak operatory Sobela, Prewitta
+       i Robertsa, które wykrywają krawędzie poprzez obliczanie gradientu jasności
+       obrazu z wykorzystaniem niewielkich masek (jąder splotowych), co pozwala
+       zidentyfikować miejsca gwałtownych zmian intensywności odpowiadające
+       granicom obiektów.
+Ekstrakcja cech z szeregów czasowych, które przedstawiają wartości i ich zmianę
+w czasie (np. temperaturę czy kurs akcji) polega na wyodrębnieniu, jak dane
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 29 =====
+zachowują się w czasie. Dzięki wyznaczeniu cech z szeregów czasowych można
+wykrywać trendy i zmienność danych. Można wykorzystać metody statystyczne do
+ekstrakcji z szeregów czasowych:
+   1. Średnia – określa przeciętną wartość szeregu czasowego.
+   2. Wariancja – mierzy, jak bardzo wartości odbiegają od średniej.
+   3. Skośność i kurtoza – opisują kształt rozkładu danych, w tym jego asymetrię
+       i koncentrację wartości.
+   4. Kwantyle – dzielą dane na części, pokazując rozkład wartości w szeregu.
+Dodatkowo można wykorzystać transformatę Fouriera, która umożliwia analizę
+częstotliwości występujących w szeregu czasowym, co pomaga wykryć
+okresowość i cykliczność danych, lub transformatę falkową, która pozwala
+analizować jednocześnie czas i częstotliwość, dzięki czemu można wykrywać
+lokalne zmiany w szeregu czasowym. Również można zastosować autoregresję,
+która opisuje bieżące wartości szeregu na podstawie jego wcześniejszych
+obserwacji, co ułatwia analizę zależności w czasie. Ponadto można wykonać
+dekompozycję szeregu czasowego na:
+   1. Trend – przedstawia długookresowy kierunek zmian wartości w czasie.
+   2. Sezonowość – opisuje regularnie powtarzające się wzorce lub cykle
+       występujące w określonych odstępach czasu.
+   3. Reszty (ang. residual) – obejmują losowe wahania i zakłócenia, których nie
+       można wyjaśnić ani trendem, ani sezonowością.
+Złożoność liczby cech może znacząco wpływać na analizę danych i późniejsze
+uczenie modelu uczenia maszynowego, dlatego też często wykonuje się redukcję
+wymiarowości. Pozwala to na zmniejszeniu liczby cech przy jednoczesnym
+zachowaniu największej ilości informacji. Często wykorzystuje się analizę
+głównych składowych (ang. PCA – Principal Component Analysis). Polega ona na
+przekształceniu zbioru, który zawiera wiele cech, w zbiór składającej się z
+mniejszej liczby nowych zmiennych, które nazwane są głównymi składowymi. Przy
+czym nowe cechy są od siebie niezależne i zawierają większość informacji. Ma to
+pozytywny wpływ na późniejsze przyspieszenie trenowania modelu oraz
+ograniczenie przeuczenia. Jednak może utrudniać interpretację nowych cech,
+a część starych informacji może zostać stracona.
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 30 =====
+                              Cel laboratorium
+Celem laboratorium jest zapoznanie studentów z metodami ekstrakcji cech
+z danych tabelarycznych, tekstowych, obrazów oraz szeregów czasowych, a także
+z metodą analizy głównych składowych wykorzystywaną do redukcji wymiarowości
+danych z użyciem bibliotek Pandas, NumPy, Matplotlib i Scikit-learn. Po wykonaniu
+laboratorium studenci będą potrafili tworzyć i analizować cechy z różnych typów
+danych, stosować metodę PCA oraz oceniać przydatność wyodrębnionych cech
+w procesie analizy i uczenia maszynowego.
+
+                        Instrukcja laboratoryjna
+Ćwiczenie nr 1
+Korzystając z pliku „titanic.csv”, który analizowany i przetwarzany był w Ćwiczeniu
+nr 1 w Laboratorium nr 3 , przeprowadź ekstrakcję nowych cech na podstawie
+danych tabelarycznych dotyczących pasażerów statku Titanic. Wykonaj projekt
+w poprzednim notebooku środowisku Jupyter Notebook. Zastosuj polecenia
+podane poniżej:
+    1. Zaimportuj biblioteki NumPy, Pandas i Matplotlib.
+    2. Utwórz nową cechę o nazwie „AgeGroup”, która będzie przydzielać każdego
+        pasażera statku do jednej z czterech grup wiekowych.
+df["AgeGroup"] = pd.cut(
+      df["Age"],
+      bins=[0, 18, 35, 60, 100],
+      labels=["Dziecko", "Młody", "Dorosły", "Senior"]
+)
+  3. Wyświetl liczbę osób w każdej grupie wiekowej.
+df["AgeGroup"].value_counts()
+  4. Utwórz cechę o nazwie „FamilySize”, która określa, ile członków rodziny
+     podróżuje z danym pasażerem.
+df["FamilySize"] = df["SibSp"] + df["Parch"] + 1
+  5. Wyświetl ramkę danych wraz z nowymi cechami.
+df.head()
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 31 =====
+Ćwiczenie nr 2
+Korzystając z pliku „twitter-data.csv” [3], przeprowadź ekstrakcję nowych cech na
+podstawie danych tekstowych dotyczących wpisów znajdujących się w serwisie
+Twitter. Wykonaj projekt w środowisku Jupyter Notebook. Zastosuj polecenia
+podane poniżej:
+   1. Zaimportuj biblioteki Pandas, NLKT oraz Scikit-learn.
+import pandas as pd
+import nltk
+
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import CountVectorizer
+  2. Pobierz zasoby NLTK.
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('punkt_tab')
+  3. Wczytaj dane z analizowanego pliku do ramki danych.
+  4. Przeprowadź analizę zbioru polegającą na:
+        a. Wyświetleniu pierwszych 5 wierszy zbioru.
+        b. Wyświetleniu podstawowych informacji o zbiorze.
+        c. Sprawdzeniu liczby brakujących wartości.
+  5. Przeprowadź etap przetwarzania zbioru polegający na usunięciu wartości
+     typu null.
+  6. Przeprowadź tokenizację dla danych, które znajdują się w kolumnie
+     zawierającej wpisy z serwisu Twitter. Wyświetl wynik tokenizacji.
+text_column = df.columns[0]
+tokens = df[text_column].apply(word_tokenize)
+tokens.head()
+  7. Przeprowadź stemming dla tokenów otrzymanych w poprzednim kroku.
+     Wyświetl wynik stemmingu.
+stemmer = PorterStemmer()
+stems = tokens.apply(lambda x: [stemmer.stem(word) for word in
+x])
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 32 =====
+stems.head()
+  8. Przeprowadź etap lematyzacji i wyświetl jego efekty.
+lemmatizer = WordNetLemmatizer()
+lemmas = tokens.apply(lambda x: [lemmatizer.lemmatize(word)
+for word in x])
+lemmas.head()
+  9. Przeprowadź usuwanie słów stop wyświetlając efekt przeprowadzonego
+     działania.
+stop_words = set(stopwords.words('english'))
+filtered = tokens.apply(
+    lambda x: [word for word in x if word.lower() not in
+stop_words]
+)
+filtered.head()
+Ćwiczenie nr 3
+Korzystając z obrazu „dog.jpg” [4], stwórz histogram jasności oraz wykonaj
+wykrywanie krawędzi dla obiektów przedstawionych na obrazku. Wykonaj projekt
+w środowisku Jupyter Notebook. Zastosuj polecenia podane poniżej:
+   1. Zaimportuj biblioteki OpenCv [5], NumPy oraz Matplotlib.
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+  2. Wczytaj zaimportowany obraz.
+image = cv2.imread("dog.jpg")
+  3. Wyświetl zaimportowany obraz.
+plt.imshow(image_rgb)
+plt.title("Oryginalny obraz")
+plt.axis("off")
+plt.show()
+  4. Wyznacz histogram jasności.
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+plt.hist(gray.ravel(), bins=256)
+plt.title("Histogram jasności")
+plt.xlabel("Jasność")
+plt.ylabel("Liczba pikseli")
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 33 =====
+plt.show()
+  5. Zastosuj operatory Sobela, Prewitta i Robertsa do wykrycia krawędzi.
+     Porównaj efekty uzyskane przez trzy operatory z oryginalnym obrazem.
+# Sobel
+sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0)
+sobely = cv2.Sobel(gray, cv2.CV_64F, 0, 1)
+sobel = cv2.magnitude(sobelx, sobely)
+# Prewitt
+kernelx = np.array([[1,0,-1],
+                        [1,0,-1],
+                        [1,0,-1]])
+
+kernely = np.array([[1,1,1],
+                    [0,0,0],
+                    [-1,-1,-1]])
+
+prewittx = cv2.filter2D(gray, -1, kernelx)
+prewitty = cv2.filter2D(gray, -1, kernely)
+prewitt = cv2.add(prewittx, prewitty)
+
+# Roberts
+kernelx = np.array([[1,0],
+                    [0,-1]])
+
+kernely = np.array([[0,1],
+                    [-1,0]])
+
+robertsx = cv2.filter2D(gray, -1, kernelx)
+robertsy = cv2.filter2D(gray, -1, kernely)
+roberts = cv2.add(robertsx, robertsy)
+
+robertsx = cv2.filter2D(gray, -1, kernelx)
+robertsy = cv2.filter2D(gray, -1, kernely)
+roberts = cv2.add(robertsx, robertsy)
+
+# Wyświetlenie wyników
+titles = ["Oryginał", "Sobel", "Prewitt", "Roberts"]
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 34 =====
+images = [gray, sobel, prewitt, roberts]
+
+plt.figure(figsize=(12,8))
+
+for i in range(4):
+    plt.subplot(2, 2, i+1)
+    plt.imshow(images[i], cmap="gray")
+    plt.title(titles[i])
+    plt.axis("off")
+
+plt.show()
+Ćwiczenie nr 4
+Korzystając z pliku „milk.csv” [6], przeprowadź ekstrakcję nowych cech na
+podstawie szeregu czasowego zawierającego informację o produkcji mleka.
+Wykonaj projekt w środowisku Jupyter Notebook. Zastosuj polecenia podane
+poniżej:
+   1. Zaimportuj biblioteki NumPy, Pandas oraz Matplotlib.
+   2. Wczytaj dane z analizowanego plku do ramki danych.
+   3. Przeprowadź analizę zbioru polegającą na:
+         a. Wyświetleniu pierwszych 5 wierszy zbioru.
+         b. Wyświetleniu podstawowych informacji o zbiorze.
+   4. Wyznacz:
+         a. Średnią.
+milk.mean()
+       b. Maksimum.
+milk.max()
+       c. Minimum.
+milk.min()
+       d. Wariancję.
+milk.var()
+       e. Odchylenie standardowe.
+milk.std()
+       f. Medianę.
+milk.median()
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 35 =====
+       g. Kwartyle.
+milk.quantile([0.25, 0.5, 0.75])
+       h. Średnią kroczącą.
+rolling_mean = milk.rolling(window=12).mean()
+rolling_mean
+plt.figure(figsize=(12, 5))
+plt.plot(milk, label="Produkcja mleka")
+plt.plot(rolling_mean, label="Średnia krocząca", linewidth=2)
+plt.title("Szereg czasowy i średnia krocząca")
+plt.xlabel("Próbka")
+plt.ylabel("Produkcja")
+plt.legend()
+plt.grid(True)
+plt.show()
+       i. Odchylenie standardowe kroczące.
+rolling_std = milk.rolling(window=12).std()
+rolling_std
+
+plt.figure(figsize=(12, 5))
+plt.plot(rolling_std, color="red")
+plt.title("Odchylenie standardowe kroczące")
+plt.xlabel("Próbka")
+plt.ylabel("Odchylenie standardowe")
+plt.grid(True)
+plt.show()
+       j. Transformatę Fouriera.
+fft = np.fft.fft(milk)
+freq = np.fft.fftfreq(len(milk))
+
+plt.figure(figsize=(12, 5))
+plt.plot(freq, np.abs(fft))
+plt.title("Transformata Fouriera")
+plt.xlabel("Częstotliwość")
+plt.ylabel("Amplituda")
+plt.grid(True)
+plt.show()
+
+
+
+
+          Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+        FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+        "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 36 =====
+  5. Wykonaj dekompozycję szeregu czasowego.
+from statsmodels.tsa.seasonal import seasonal_decompose
+
+decomposition = seasonal_decompose(milk, model='additive',
+period=12)
+
+trend = decomposition.trend
+seasonal = decomposition.seasonal
+residual = decomposition.resid
+
+plt.figure(figsize=(12, 8))
+
+plt.subplot(4, 1, 1)
+plt.plot(milk)
+plt.title("Oryginalny szereg")
+
+plt.subplot(4, 1, 2)
+plt.plot(trend)
+plt.title("Trend")
+
+plt.subplot(4, 1, 3)
+plt.plot(seasonal)
+plt.title("Sezonowość")
+
+plt.subplot(4, 1, 4)
+plt.plot(residual)
+plt.title("Reszty")
+plt.tight_layout()
+plt.show()
+Ćwiczenie nr 5
+Korzystając z pliku „iris.csv” [7], przeprowadź redukcję wielowymiarowości metodą
+PCA w danych dotyczących kwiatów. Wykonaj projekt w środowisku Jupyter
+Notebook. Zastosuj polecenia podane poniżej:
+   1. Zaimportuj biblioteki Pandas, Matplotlib oraz Scikit-learn.
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 37 =====
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+  2. Wczytaj dane z analizowanego pliku do ramki danych.
+  3. Przeprowadź analizę zbioru polegającą na:
+        a. Wyświetleniu pierwszych 5 wierszy zbioru.
+        b. Wyświetleniu podstawowych informacji o zbiorze.
+  4. Wyznacz zmienne wejściowe.
+X = df.iloc[:,0:4]
+  5. Wykonaj standaryzację danych.
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+  6. Wykonaj metodę PCA dla dwóch składowych.
+pca = PCA(n_components=2)
+
+X_pca = pca.fit_transform(X_scaled)
+  7. Wyświetl udział wyjaśnionej wariancji.
+pca.explained_variance_ratio_
+  8. Narysuj wykres dwóch pierwszych składowych.
+plt.figure(figsize=(8,6))
+
+plt.scatter(
+    X_pca[:,0],
+    X_pca[:,1]
+)
+plt.xlabel("Pierwsza składowa")
+plt.ylabel("Druga składowa")
+plt.title("PCA - Iris")
+
+plt.grid(True)
+plt.show()
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 38 =====
+                        Ćwiczenia samodzielne
+Ćwiczenie nr 1
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące ekstrakcję cech z danych tabelarycznych zawierających informacje
+o pacjentach w celu określenia, czy dany pacjent znajduje się w grupie ryzyka
+wystąpienia udaru mózgu w przyszłości. Korzystając z notatnika Jupytera
+utworzonego w Ćwiczeniu nr 1 w Laboratorium 2, gdzie analizowany i przetwarzany
+był zbiór pochodzący z pliku „stroke-dataset.csv”, utwórz nowe cechy o nazwie:
+   1. „AgeGroup” – dzieli pacjentów na cztery grupy „Child” (0-17), „YoungAdult”
+       (18-30), „Adult” (31-64) i „Senior” (65+) według ich wieku.
+   2. „BMICategory” – przypisuje pacjentów do jednej z czterech kategorii:
+       ”Underweight” (< 18,5), „NormalWeight” (18,5 – 25), „Overweight” (25 – 30)
+       i „Obese” (30+) według wartości ich wskaźnika BMI.
+Następnie wyświetl liczbę pacjentów w poszczególnych grupach wiekowych oraz
+kategoriach BMI. Dodatkowo wyświetl zmodyfikowaną ramkę danych. Narysuj
+wykresy słupkowe obrazujące liczbę pacjentów w poszczególnych grupach
+wiekowych i kategoriach BMI. Każdy wykonany etap należy opisać w komórce typu
+Markdown, przedstawiając uzasadnienie zastosowania danej operacji oraz wnioski
+wynikające z przeprowadzonego działania. Na zakończenie notatnika zamieść
+podsumowanie całego ćwiczenia, uwzględniające najważniejsze etapy ekstrakcji
+danych, zastosowane metody oraz uzyskane rezultaty.
+Ćwiczenie nr 2
+Korzystając z pliku „reddit-data.csv” [3], przeprowadź ekstrakcję nowych cech na
+podstawie danych tekstowych dotyczących wpisów znajdujących się w serwisie
+Reddit. Wykonaj projekt w środowisku Jupyter Notebook. Zastosuj polecenia
+podane poniżej:
+   1. Zaimportuj odpowiednie biblioteki.
+   2. Pobierz zasoby NLTK.
+   3. Wczytaj dane z analizowanego pliku do ramki danych.
+   4. Przeprowadź analizę zbioru polegającą na:
+           a. Wyświetleniu pierwszych 5 wierszy zbioru.
+           b. Wyświetleniu podstawowych informacji o zbiorze.
+           c. Sprawdzeniu liczby brakujących wartości.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 39 =====
+   5. Przeprowadź etap przetwarzania zbioru polegający na usunięciu wartości
+      typu null.
+   6. Przeprowadź tokenizację dla danych, które znajdują się w kolumnie
+      zawierającej wpisy z serwisu Reddit. Wyświetl wynik tokenizacji.
+   7. Przeprowadź stemming dla tokenów otrzymanych w poprzednim kroku.
+      Wyświetl wynik stemmingu.
+   8. Przeprowadź etap lematyzacji i wyświetl jego efekty.
+   9. Przeprowadź usuwanie słów stop wyświetlając efekt przeprowadzonego
+      działania.
+Każdy wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające najważniejsze etapy ekstrakcji danych,
+zastosowane metody oraz uzyskane rezultaty.
+Ćwiczenie nr 3
+Korzystając z obrazu „horses.jpg” [8], stwórz histogram jasności oraz wykonaj
+wykrywanie krawędzi dla obiektów przedstawionych na obrazku. Wykonaj projekt
+w środowisku Jupyter Notebook. Zastosuj polecenia podane poniżej:
+   1. Zaimportuj odpowiednie biblioteki.
+   2. Wczytaj zaimportowany obraz.
+   3. Wyznacz histogram jasności.
+   4. Zastosuj operatory Sobela, Prewitta i Robertsa do wykrycia krawędzi.
+      Porównaj efekty uzyskane przez trzy operatory z oryginalnym obrazem.
+Każdy wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające najważniejsze etapy ekstrakcji danych,
+zastosowane metody oraz uzyskane rezultaty.
+Ćwiczenie nr 4
+Korzystając z pliku „airline-passengers.csv” [9], przeprowadź ekstrakcję nowych
+cech na podstawie szeregu czasowego zawierającego informację o liczbie
+pasażerów danej firmy lotniczej. Wykonaj projekt w środowisku Jupyter Notebook.
+Zastosuj polecenia podane poniżej:
+   1. Zaimportuj odpowiednie.
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 40 =====
+   2. Wczytaj dane z analizowanego plku do ramki danych.
+   3. Przeprowadź analizę zbioru polegającą na:
+         a. Wyświetleniu pierwszych 5 wierszy zbioru.
+         b. Wyświetleniu podstawowych informacji o zbiorze.
+   4. Wyznacz:
+         a. Średnią.
+         b. Maksimum.
+         c. Minimum.
+         d. Wariancję.
+         e. Odchylenie standardowe.
+         f. Medianę.
+         g. Kwartyle.
+         h. Średnią kroczącą.
+         i. Odchylenie standardowe kroczące.
+         j. Transformatę Fouriera.
+   5. Wykonaj dekompozycję szeregu czasowego.
+Każdy wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające najważniejsze etapy ekstrakcji danych,
+zastosowane metody oraz uzyskane rezultaty.
+Ćwiczenie nr 5
+Korzystając z pliku „wine.csv” [10], przeprowadź redukcję wielowymiarowości
+metodą PCA w danych dotyczących jakości wina. Wykonaj projekt w środowisku
+Jupyter Notebook. Zastosuj polecenia podane poniżej:
+   1. Zaimportuj odpowiednie biblioteki.
+   2. Wczytaj dane z analizowanego pliku do ramki danych.
+   3. Przeprowadź analizę zbioru polegającą na:
+         a. Wyświetleniu pierwszych 5 wierszy zbioru.
+         b. Wyświetleniu podstawowych informacji o zbiorze.
+   4. Wyznacz zmienne wejściowe.
+   5. Wykonaj standaryzację danych.
+   6. Wykonaj metodę PCA dla dwóch składowych.
+   7. Wyświetl udział wyjaśnionej wariancji.
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 41 =====
+   8. Narysuj wykres dwóch pierwszych składowych.
+   9. Wyświetl macierz składowych głównych.
+   10. Zinterpretuj, jaki procent całkowitej wariancji został wyjaśniony przez dwie
+       pierwsze składowe.
+Każdy wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające najważniejsze etapy ekstrakcji danych,
+zastosowane metody oraz uzyskane rezultaty.
+
+                           Pytania pomocnicze
+   1. Co to jest ekstrakcja cech i dlaczego jest kluczowa w procesie uczenia
+      maszynowego?
+   2. Na czym polega ekstrakcja cech z danych tabelarycznych?
+   3. Na czym polega ekstrakcja cech z danych tekstowych?
+   4. Na czym polega ekstrakcja cech z obrazów?
+   5. Na czym polega ekstrakcja cech z szeregów czasowych?
+   6. Co to jest i jak wykonać redukcję wymiarowości?
+
+                                Podsumowanie
+Podczas laboratorium studenci poznali podstawowe metody ekstrakcji cech
+z danych tabelarycznych, tekstowych, obrazów i szeregów czasowych oraz
+wykorzystanie analizy głównych składowych w przygotowaniu danych do uczenia
+maszynowego.
+
+                                    Literatura
+[1] Dokumentacja biblioteki Natural Language Toolkit [NLTK], https://www.nltk.org/
+[dostępne: 09.07.2026].
+[2] Król-Nowak A., Kotarba K. (red.), Podstawy uczenia maszynowego, Akademia
+Górniczo-Hutnicza im. Stanisława Staszica w Krakowie, Kraków, 2022, pp. 48–62.
+[3] Zbiór „Twitter and Reddit Sentimental analysis Dataset”
+https://www.kaggle.com/datasets/cosmos98/twitter-and-reddit-sentimental-
+analysis-dataset [dostępne: 09.07.2026].
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 42 =====
+[4] Deep Java Library (DJL), Object Detection Example, online,
+https://docs.djl.ai/master/examples/docs/object_detection.html (dostępne:
+09.07.2026).
+[5] Dokumentacja biblioteki OpenCV, https://opencv-opencv.mintlify.app/
+[dostępne: 09.07.2026].
+[6] Zbiór „Monthly Milk Production”,
+https://www.kaggle.com/datasets/bhaveshsonagra/monthly-milk-production
+[dostępne: 07.07.2026].
+[7] Zbiór „Iris Species”, https://www.kaggle.com/datasets/uciml/iris [dostępne:
+09.07.2026].
+[8] Abhijeet Kumar, Running YOLO V2 for Real Time Object Detection on
+Videos/Images Via DarkFlow,
+https://appliedmachinelearning.wordpress.com/2018/05/27/running-yolo-v2-for-
+real-time-object-detection-on-videos-images-via-darkflow/ (dostępne:
+09.07.2026).
+[9] Zbiór „Air Passengers”, https://www.kaggle.com/datasets/rakannimer/air-
+passengers [dostępne: 09.07.2026].
+[10] Zbiór „Wine Quality”, https://www.kaggle.com/datasets/yasserh/wine-quality-
+dataset [dostępne: 09.07.2026].
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+

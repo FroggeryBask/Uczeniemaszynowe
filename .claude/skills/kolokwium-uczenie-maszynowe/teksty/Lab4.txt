@@ -1,0 +1,508 @@
+===== Laboratorium.pdf STRONA 43 =====
+           Materiały do przedmiotu:
+            UCZENIE MASZYNOWE
+Laboratorium nr 4. Budowanie modeli klasyfikacji
+        binarnej. Kryteria oceny modeli
+
+
+
+                                                            Autorzy:
+                                            mgr inż. Kinga Chwaleba
+             dr hab. inż. Maria Skublewska-Paszkowska, prof. uczelni
+
+
+
+
+        Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+      FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+      "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 44 =====
+Spis treści
+Wprowadzenie, tematyka zajęć --------------------------------------------------------- 45
+Cel laboratorium ----------------------------------------------------------------------- 50
+Instrukcja laboratoryjna ----------------------------------------------------------------- 51
+Ćwiczenia samodzielne ---------------------------------------------------------------- 54
+Pytania pomocnicze-------------------------------------------------------------------- 56
+Podsumowanie ------------------------------------------------------------------------- 56
+Literatura ------------------------------------------------------------------------------ 56
+
+
+
+
+              Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+            FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+            "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 45 =====
+                  Wprowadzenie, tematyka zajęć
+Rodzaje uczenia maszynowego:
+1. Uczenie nadzorowane – model przeprowadza proces uczenia przy użyciu
+   zbioru danych oznaczonym etykietami. Można wyróżnić następujące rodzaje
+   uczenia nadzorowanego:
+      a. Klasyfikacja – zmienna wyjściowa jest kategorialna, czyli ma dwie lub
+          więcej klas, np. regresja logistyczna, naiwny klasyfikator Bayesa,
+          algorytm K-najbliższych sąsiadów, drzewo decyzyjne, las losowy,
+          Support Vector Machine (SVM), sieci neuronowe.
+      b. Regresja – jest używana, gdy zmienna wyjściowa jest wartością
+          rzeczywistą lub ciągłą. W tym przypadku istnieje zależność między
+          dwiema lub więcej zmiennymi, tzn. zmiana jednej zmiennej wiąże się ze
+          zmianą drugiej zmiennej, np. regresja liniowa, las losowy, algorytm K-
+          najbliższych sąsiadów, sieci neuronowe.
+2. Uczenie nienadzorowane – stosuje się tu dane niemające etykiet lub dane
+   o nieznanej strukturze. Używając algorytmów uczenia nienadzorowanego,
+   można zbadać strukturę danych, żeby wydobyć znaczące informacje, bez
+   wiedzy o zmiennej końcowej. Można wyróżnić następujące rodzaje uczenia
+   nienadzorowanego:
+      a. Klasteryzacja – technika, która pozwala zorganizować zestaw danych
+          w podgrupy (klastry) bez posiadania wcześniejszej wiedzy na temat
+          przynależności do grup. Każdy klaster, który pojawia się podczas analizy,
+          definiuje grupę obiektów, które dzielą pewien stopień podobieństwa, ale
+          są bardziej różne od obiektów w innych klastrach. Klasteryzacja może
+          być wykorzystywana do strukturyzowania informacji i wyciągania
+          znaczących związków z danych, np. algorytm k-średnich (ang. k-
+          means), DBSCAN, Gaussian Mixture Model.
+      b. Asocjacja – metoda uczenia maszynowego oparta na regułach, które
+          mają na celu odkrycie prawdopodobieństwa współwystępowania
+          elementów w zbiorze, np. algorytm apriori.
+3. Uczenie pół-nadzorowane – jest to rodzaj uczenia maszynowego, w którym
+   wykorzystywana jest niewielka ilość danych oznaczonych z etykietami oraz
+   duża ilość danych nieoznaczonych w celu poprawy wydajności modelu.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 46 =====
+4. Uczenie przez wzmacnianie – jest metodą uczenia maszynowego, w której
+    autonomiczny agent zdobywa wiedzę poprzez interakcję z otoczeniem. Na
+    podstawie prób i błędów uczy się podejmować decyzje prowadzące do
+    maksymalizacji otrzymywanej nagrody.
+Klasyfikacja binarna jest rodzajem klasyfikacji, w której pojedynczą obserwację
+przypisuje się do jednej z dwóch klas, np., określenie, czy dany klient banku może
+uzyskać kredyt hipoteczny.
+Jednym z algorytmów będący przykładem klasyfikacji binarnej jest regresja
+logistyczna (Rysunek 1), która wykorzystywana jest do przewidywania wartości
+dyskretnych (np. tak/nie, 0/1) na podstawie zbioru złożonego ze zmiennych
+niezależnych [1]. Określa prawdopodobieństwo wystąpienia określonego zdarzenia
+poprzez dopasowanie danych do funkcji logistycznej. Z racji przewidywania
+prawdopodobieństwa, jego zmienna wyjściowa znajduje się w przedziale 0-1. Jako
+przykład można podać klasyfikowanie, czy dana wiadomość e-mail jest spamem,
+czy nie. Jeśli prawdopodobieństwo jest większe niż wybrany próg odcięcia (ang.
+threshold), czyli punkt graniczny decydujący, do której klasy należy obserwacja,
+model określi, że wiadomość należy oznaczyć jako spam. Wybór punktu odcięcia
+zależy od analizowanego przypadku. Regresja logistyczna wykorzystuje funkcję
+sigmoidalną (logistyczna), mającą kształt litery S, do przekształcenia wartość
+wejściową w prawdopodobieństwo z przedziału (0, 1). Funkcja ta wygląda
+następująco:
+                                                      1
+                        𝑃(𝑌 = 1) =      −(𝛽 +𝛽 𝑥 +𝛽 𝑥 +...+𝛽𝑛 𝑥𝑛 )              (1)
+                                     1+𝑒 0 1 1 2 2
+Gdzie:
+  • 𝑃(𝑌 = 1) t prawdopodobieństwo wystąpienia zdarzenia.
+  • 𝛽0to wyraz wolny.
+  • 𝛽1 , 𝛽2 , … , 𝛽𝑛 to współczynniki modelu.
+
+   •   𝑥1 , 𝑥2 , … , 𝑥𝑛 to zmienne objaśniające   .
+Regresja logistyczna wykorzystuje metodę największej wiarygodności (ang.
+Maximum Likehood Estimation) do wyznaczenia parametrów modelu najlepiej
+dopasowanych do danych.
+Zaletami regresji liniowej jest jej łatwość w implementacji i efektywność
+w trenowaniu modelu. Dodatkowo umożliwia ocenę wpływu zmiennych
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 47 =====
+objaśniających na wynik, obsługuje zarówno zmienne ciągłe, jak i kategoryczne
+oraz zwraca prawdopodobieństwo przynależności do danej klasy.
+
+
+
+
+                         Rysunek 1. Regresja logistyczna.
+Regresja logistyczna ma również swoje ograniczenia, takie jak założenie liniowej
+zależności między zmiennymi objaśniającymi a zmienną zależną, co utrudnia
+modelowanie złożonych zależności. Ponadto może ulegać przeuczeniu przy małej
+liczbie obserwacji względem liczby cech oraz jest przeznaczona wyłącznie do
+przewidywania zmiennych kategorycznych.
+Jednym z ważnych etapów procesu uczenia maszynowego jest przeprowadzenie
+oceny działania modelu. W przypadku klasyfikacji binarnej wykorzystuje się do
+tego macierz pomyłek (ang. confusion matrix). Jest to tabela podsumowująca
+liczbę poprawnych i błędnych przewidywań, która dostarcza wglądu w działanie
+modelu w różnych klasach (Rysunek 2).
+
+
+
+
+                           Rysunek 2. Macierz pomyłek.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 48 =====
+Macierz pomyłek składa się z następujących przypadków:
+   1. Prawdziwie pozytywna klasyfikacja (ang. TP – True Positive) – określa liczbę
+      poprawnie wykrytych pozytywnych przypadków przez model, czyli przypadki,
+      w których model poprawnie wskazał występowanie danego zjawiska.
+   2. Fałszywie pozytywna klasyfikacja (ang. FP – False Positive) – określa liczbę
+      przypadków, które powinny zostać sklasyfikowane jako negatywne, a zostały
+      sklasyfikowane jako pozytywne, czyli model błędnie wskazał występowanie
+      danego zjawiska.
+   3. Fałszywie negatywna klasyfikacja (ang. FN – False Negative) – określa liczbę
+      przypadków, które powinny zostać sklasyfikowane jako pozytywne, a zostały
+      sklasyfikowane jako negatywne, czyli model nie wykrył występowania
+      danego zjawiska.
+   4. Prawdziwie negatywna klasyfikacja (ang. TN – True Negative – określa liczbę
+      poprawnie wykrytych negatywnych przypadków przez model, czyli
+      przypadki, w których model poprawnie wskazał brak występowania danego
+      zjawiska.
+Klasa pozytywna określa występowanie jakiegoś badanego zjawiska, natomiast
+negatywna oznacza jego brak.
+W przypadku klasyfikacji binarnej mogą zostać również wykorzystane następujące
+metryki:
+   1. Accuracy – proporcja poprawnie sklasyfikowanych przypadków w stosunku
+      do wszystkich przypadków (Wzór nr 1). Wysoka wartość tej metryki może
+      oznaczać dużą liczbę poprawnych klasyfikacji. Jednak warto pamiętać, że
+      metryka ta jest przydatna głównie przy zrównoważonych danych.
+                                               𝑇𝑃+𝑇𝑁
+                              𝐴𝑐𝑐𝑢𝑟𝑎𝑐𝑦 = TP+TN+FP+FN                            (1)
+   2. Precision (precyzja) – określa odsetek poprawnie przewidzianych
+      przypadków pozytywnych wśród wszystkich przypadków sklasyfikowanych
+      jako pozytywne, ukazując zdolność modelu do prawidłowego
+      identyfikowania prawdziwych pozytywnych wyników (Wzór nr 2). Wysoka
+      wartość tej metryki może oznaczać, że większość pozytywnych
+      przewidywań modelu jest poprawna i liczba przypadków fałszywie
+      pozytywnych jest niewielka. Na przykład przy wykrywaniu spamu wysoka
+      precyzja jest pożądana, ponieważ wiadomości oznaczone jako spam
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 49 =====
+   z wysokim prawdopodobieństwem będą spamem, a ważne wiadomości
+   rzadko zostaną oznaczone jako spam.
+                                                𝑇𝑃
+                               𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛 = 𝑇𝑃+𝐹𝑃                             (2)
+3. Recall (również odsetek prawdziwie pozytywnych klasyfikacji czyli ang. TPR
+   – True Positive Rate) – stosunek poprawnie przewidzianych obserwacji
+   pozytywnych do wszystkich rzeczywistych pozytywów, mierzy zdolność
+   modelu do znalezienia wszystkich pozytywnych przypadków (Wzór nr 3).
+   Wysoka wartość tej metryki oznacza, że model wykrywa większość
+   pozytywnych przypadków i liczba przypadków fałszywie negatywnych jest
+   niewielka. Na przykład jeśli klasyfikowane jest, czy dany pacjent może
+   zachorować na nowotwór, pożądane jest osiągniecie wysokiego recallu,
+   ponieważ większość chorych pacjentów zostanie wykryta, nawet jeśli część
+   zdrowych osób zostanie błędnie zakwalifikowana jako chora.
+                                            𝑇𝑃
+                                 𝑅𝑒𝑐𝑎𝑙𝑙 = TP+FN                              (3)
+
+
+4. F1 Score – średnia harmoniczna precision i recall, balansuje precision i
+   recall, zwłaszcza przy pracy z niezrównoważonymi zbiorami danych.
+5. Odsetek fałszywie pozytywnych klasyfikacji (ang. FPR – False Positive Rate)
+   – określa odetek obserwacji rzeczywiście należących do klasy negatywnej,
+   które zostały błędnie zaklasyfikowane przez model jako pozytywne (Wzór
+   nr 4). Wysoka wartość FPR oznacza, że model często błędnie przypisuje
+   obserwacje z klasy negatywnej do klasy pozytywnej, co prowadzi do dużej
+   liczby fałszywych alarmów. Natomiast niska wartość tej metryki oznacza, że
+   model poprawnie rozpoznaje większość negatywnych przypadków.
+                                           𝐹𝑃
+                                  𝐹𝑃𝑅 = FP+TN                                (4)
+6. Classification Report – kompleksowe zestawienie różnych miar klasyfikacji
+   dla każdej klasy, takich jak precyzja, czułość czy też F1 Score.
+7. Krzywa ROC (ang. Receiver Operating Characteristic) – pozwala graficznie
+   określić jakość modelu (Rysunek 3). Przedstawia zależność między
+   czułością a odsetkiem fałszywie pozytywnych klasyfikacji (False Positive
+   Rate, FPR) dla różnych wartości progu decyzyjnego. Na osi X przedstawione
+   jest FPR, a na osi Y recall. Krzywa ROC obrazuje skuteczność modelu dla
+   różnych wartości progu klasyfikacji. Im bardziej krzywa zbliża się do lewego
+
+
+
+
+          Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+        FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+        "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 50 =====
+      górnego rogu wykresu, tym lepiej model odróżnia klasy pozytywną od
+      negatywnej. Z kolei przebieg krzywej wzdłuż przekątnej wskazuje, że model
+      nie posiada zdolności rozróżniania klas i jego skuteczność jest zbliżona do
+      losowej klasyfikacji.
+
+
+
+
+                     Rysunek 3. Krzywa ROC dla AUC = 0.92.
+   8. Pole pod krzywą ROC (ang. AUC – Area Under the Curve) – oznacza pole [pod
+      krzywą ROC i przyjmuje wartości z przedziału 0-1, gdzie im wyższa wartość
+      AUC, tym lepsza zdolność modelu do odróżniania klasy pozytywnej od
+      negatywnej. Przy czym dla AUC równego 1 można powiedzieć, że model
+      idealnie odróżnia klasy, a dla AUC równego 0,5 działa losowo.
+
+                              Cel laboratorium
+Celem laboratorium jest zapoznanie studentów z procesem budowy modeli
+klasyfikacji binarnej z wykorzystaniem regresji logistycznej oraz metodami oceny
+ich jakości przy użyciu bibliotek Pandas, NumPy, Matplotlib i Scikit-learn. Po
+wykonaniu laboratorium studenci będą potrafili przygotować dane, zbudować
+i ocenić model klasyfikacyjny, interpretować podstawowe metryki oraz analizować
+macierz pomyłek, krzywą ROC i wartość AUC.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 51 =====
+                          Instrukcja laboratoryjna
+Ćwiczenie nr 1
+Korzystając z pliku „titanic.csv”, który wykorzystywany był w poprzednich
+laboratoriach , przeprowadź zaimplementuj, wytrenuj, a następnie oceń model
+regresji logistycznej. Wykonaj projekt w poprzednim notebooku środowisku Jupyter
+Notebook. Zastosuj polecenia podane poniżej:
+   1. Zaimportuj biblioteki NumPy, Pandas, Matplotlib i Scikit-learn.
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, precision_score,
+recall_score, f1_score
+from sklearn.metrics import roc_curve, roc_auc_score
+from sklearn.metrics import confusion_matrix,
+ConfusionMatrixDisplay
+  2. Skorzystaj z wykonanej wcześniej analizy i przetwarzania danych.
+  3. Utwórz model regresji logistycznej z odpowiednimi parametrami i wytrenuj
+     go.
+model1 = LogisticRegression(max_iter=1000)
+model1.fit(X_train1, y_train1)
+
+y_pred1 = model1.predict(X_test1)
+y_prob1 = model1.predict_proba(X_test1)[:, 1]
+  4. Dokonaj ewaluacji stworzonych modeli wyznaczając metryki takie jak:
+        o Accuracy.
+acc1 = accuracy_score(y_test1, y_pred1)
+acc1
+         oPrecision.
+pre1 = precision_score(y_test1, y_pred1)
+pre1
+         o     Recall.
+
+
+
+
+               Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+             FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+             "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 52 =====
+rec1 = recall_score(y_test1, y_pred1)
+rec1
+         oF1-Score.
+f11 = f1_score(y_test1, y_pred1)
+f11
+         oROC i AUC.
+auc1 = roc_auc_score(y_test1, y_prob1)
+auc1
+
+fpr1, tpr1, _ = roc_curve(y_test1, y_prob1)
+
+plt.figure(figsize=(6,5))
+plt.plot(fpr1, tpr1, label=f"AUC={auc1:.3f}")
+plt.plot([0,1],[0,1],'r--')
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("Krzywa ROC - Model 1")
+plt.legend()
+plt.grid()
+plt.show()
+  5. Wyznacz i przedstaw na wykresie macierz pomyłek.
+ConfusionMatrixDisplay(confusion_matrix(y_test1,
+y_pred1)).plot(cmap="Blues")
+plt.title("Macierz pomyłek - Model 1")
+plt.show()
+  6. Wykorzystaj zbiór danych, w którym stworzono kolumny „AgeGroup”
+     i „FamilySize”.
+  7. Wyznacz zmienne zależne i niezależne.
+X2 = df2.drop("Survived", axis=1)
+y2 = df2["Survived"]
+  8. Podziel zbiór na zbiory treningowe i testowe.
+X_train2, X_test2, y_train2, y_test2 = train_test_split(
+    X2, y2, test_size=0.2, random_state=42
+)
+
+
+
+
+               Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+             FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+             "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 53 =====
+  9. Utwórz model regresji logistycznej z odpowiednimi parametrami i wytrenuj
+     go.
+model2 = LogisticRegression(max_iter=1000)
+model2.fit(X_train2, y_train2)
+
+y_pred2 = model2.predict(X_test2)
+y_prob2 = model2.predict_proba(X_test2)[:,1]
+  10. Dokonaj ewaluacji stworzonych modeli wyznaczając metryki takie jak:
+         o Accuracy.
+acc2 = accuracy_score(y_test2, y_pred2)
+acc2
+         oPrecision.
+pre2 = precision_score(y_test2, y_pred2)
+pre2
+         oRecall.
+rec2 = recall_score(y_test2, y_pred2)
+rec2
+         o     F1-Score.
+f12 = f1_score(y_test2, y_pred2)
+f12
+         oROC i AUC.
+auc2 = roc_auc_score(y_test2, y_prob2)
+fpr2, tpr2, _ = roc_curve(y_test2, y_prob2)
+
+plt.figure(figsize=(6,5))
+plt.plot(fpr2, tpr2, label=f"AUC={auc2:.3f}")
+plt.plot([0,1],[0,1],'r--')
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("Krzywa ROC - Model 2")
+plt.legend()
+plt.grid()
+plt.show()
+   11. Wyznacz i przedstaw na wykresie macierz pomyłek.
+
+
+
+
+               Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+             FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+             "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 54 =====
+ConfusionMatrixDisplay(confusion_matrix(y_test2,
+y_pred2)).plot(cmap="Blues")
+plt.title("Macierz pomyłek - Model 2")
+plt.show()
+   12. Porównaj, który model osiągnął lepsze wyniki.
+
+                        Ćwiczenia samodzielne
+Ćwiczenie nr 1
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące implementację, trenowanie oraz ocenę modelu regresji logistycznej
+służącego do przewidywania, czy dany pacjent znajduje się w grupie ryzyka
+wystąpienia udaru mózgu. Korzystając z notatnika Jupyter utworzonego w
+Ćwiczeniu nr 1 w Laboratorium 2, w którym analizowany i przetwarzany był zbiór
+danych z pliku „stroke-dataset.csv”, oraz w Ćwiczeniu nr 1 w Laboratorium 3,
+w którym odbywała się ekstrakcja nowych cech „AgeGroup” i „BMICategory”,
+stwórz dwa modele regresji logistycznej dla zbioru bez wyodrębnionych nowych
+cech i dla zbioru z wyodrębnionymi cechami. Pamiętaj o wyznaczeniu w obu
+przypadkach zmiennych zależnych i niezależnych oraz zbiorów treningowych
+i testowych. Dodatkowo, wybierz odpowiednie parametry modeli. Po wytrenowaniu
+obu modeli oceń ich działanie za pomocą odpowiednich metryk. Uzasadnij wybór
+metryk. Porównaj oba modele, określając, który z nich jest lepszy. Każdy wykonany
+etap należy opisać w komórce typu Markdown, przedstawiając uzasadnienie
+zastosowania danej operacji oraz wnioski wynikające z przeprowadzonego
+działania. Na zakończenie notatnika zamieść podsumowanie całego ćwiczenia,
+uwzględniające oraz uzyskane rezultaty.
+Ćwiczenie nr 2
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące implementację, trenowanie oraz ocenę modelu regresji logistycznej
+służącego do przewidywania zdatności próbki wody do spożycia. Korzystając
+z notatnika Jupyter utworzonego w Ćwiczeniu nr 2 w Laboratorium 2, w którym
+analizowany i przetwarzany był zbiór danych z pliku „water-potability.csv”, stwórz
+model regresji logistycznej. Pamiętaj o wyznaczeniu zmiennych zależnych
+i niezależnych oraz zbiorów treningowych i testowych. Dodatkowo, wybierz
+odpowiednie parametry modelu. Po wytrenowaniu modelu oceń jego działanie za
+pomocą odpowiednich metryk. Uzasadnij wybór metryk. Każdy wykonany etap
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 55 =====
+należy opisać w komórce typu Markdown, przedstawiając uzasadnienie
+zastosowania danej operacji oraz wnioski wynikające z przeprowadzonego
+działania. Na zakończenie notatnika zamieść podsumowanie całego ćwiczenia,
+uwzględniające oraz uzyskane rezultaty.
+Ćwiczenie nr 3
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące implementację, trenowanie oraz ocenę modelu regresji logistycznej
+służącego do przewidywania, czy dany guz jest złośliwy czy łagodny. Stwórz nowy
+notatnik Jupytera, w którym przeprowadzone zostanie wczytanie danych z pliku
+„breast-cancer.csv” [2]. Następnie przeprowadź etap analizy i przetwarzania
+danych. Zastanów się, czy można wyodrębnić nowe cechy ze zbioru. Odpowiedź
+uzasadnij. Następnie stwórz model regresji logistycznej. Pamiętaj o wyznaczeniu
+zmiennych zależnych i niezależnych oraz zbiorów treningowych i testowych.
+Dodatkowo, wybierz odpowiednie parametry modelu. Po wytrenowaniu modelu oceń
+jego działanie za pomocą odpowiednich metryk. Uzasadnij wybór metryk. Każdy
+wykonany etap należy opisać w komórce typu Markdown, przedstawiając
+uzasadnienie zastosowania danej operacji oraz wnioski wynikające
+z przeprowadzonego działania. Na zakończenie notatnika zamieść podsumowanie
+całego ćwiczenia, uwzględniające oraz uzyskane rezultaty.
+Ćwiczenie nr 4
+Wykonaj ćwiczenie z wykorzystaniem bibliotek poznanych podczas zajęć,
+obejmujące implementację, trenowanie oraz ocenę modelu regresji logistycznej
+służącego do przewidywania, czy dany klient opuści bank, czy w nim zostanie.
+Stwórz nowy notatnik Jupytera, w którym przeprowadzone zostanie wczytanie
+danych z pliku „bank-customers.csv” [3]. Następnie przeprowadź etap analizy
+i przetwarzania danych. Zastanów się, czy można wyodrębnić nowe cechy ze
+zbioru. Odpowiedź uzasadnij. Następnie stwórz model regresji logistycznej.
+Pamiętaj o wyznaczeniu zmiennych zależnych i niezależnych oraz zbiorów
+treningowych i testowych. Dodatkowo, wybierz odpowiednie parametry modelu. Po
+wytrenowaniu modelu oceń jego działanie za pomocą odpowiednich metryk.
+Uzasadnij wybór metryk. Każdy wykonany etap należy opisać w komórce typu
+Markdown, przedstawiając uzasadnienie zastosowania danej operacji oraz wnioski
+wynikające z przeprowadzonego działania. Na zakończenie notatnika zamieść
+podsumowanie całego ćwiczenia, uwzględniające oraz uzyskane rezultaty.
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 56 =====
+                          Pytania pomocnicze
+   1. Jakie są główne rodzaje uczenia maszynowego?
+   2. Co to jest klasyfikacja binarna?
+   3. Dlaczego regresja logistyczna jest przykładem algorytmu zaliczanego do
+      klasyfikacji binarnej?
+   4. Jak działa algorytm regresji logistycznej?
+   5. Jak można ocenić modele klasyfikacji binarnej?
+   6. Czym jest i co przedstawia macierz pomyłek?
+
+                               Podsumowanie
+Podczas laboratorium studenci poznali podstawy budowy modeli klasyfikacji
+binarnej z wykorzystaniem regresji logistycznej oraz metody oceny ich
+skuteczności z użyciem podstawowych metryk klasyfikacyjnych i krzywej ROC.
+
+                                   Literatura
+[1] Król-Nowak A., Kotarba K. (red.), Podstawy uczenia maszynowego, Akademia
+Górniczo-Hutnicza im. Stanisława Staszica w Krakowie, Kraków, 2022, pp. 87–96.
+[2] Zbiór „Breast Cancer (Wisconsin) Data Set”,
+https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data
+[dostępne: 25.07.2026].
+[3] Zbiór „Banking Customer Churn Prediction Dataset”,
+https://www.kaggle.com/datasets/saurabhbadole/bank-customer-churn-
+prediction-dataset [dostępne: 25.07.2026].
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+

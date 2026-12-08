@@ -1,0 +1,397 @@
+===== Laboratorium.pdf STRONA 1 =====
+         Materiały do przedmiotu:
+           UCZENIE MASZYNOWE
+Laboratorium nr 1. Przygotowanie środowiska
+            programistycznego
+
+
+
+                                                          Autorzy:
+                                          mgr inż. Kinga Chwaleba
+           dr hab. inż. Maria Skublewska-Paszkowska, prof. uczelni
+
+
+
+
+      Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+    FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+    "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 2 =====
+Spis treści
+Wprowadzenie, tematyka zajęć ----------------------------------------------------------- 3
+Cel laboratorium ------------------------------------------------------------------------- 3
+Instrukcja laboratoryjna ------------------------------------------------------------------ 4
+Ćwiczenia samodzielne ------------------------------------------------------------------ 9
+Pytania pomocnicze--------------------------------------------------------------------- 10
+Podsumowanie --------------------------------------------------------------------------- 11
+Literatura -------------------------------------------------------------------------------- 11
+
+
+
+
+              Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+            FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+            "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 3 =====
+                 Wprowadzenie, tematyka zajęć
+Jupyter Notebook jest interaktywnym środowiskiem umożliwiającym tworzenie
+dokumentów nazywanych notatnikami (notebook) które zawierają kod źródłowy,
+wyniki obliczeń, wykresy oraz komentarze opisujące przebieg wykonywanych
+analiz [1]. Dzięki temu Jupyter Notebook łączy implementację programu
+z dokumentacją wykonywanych eksperymentów.
+Każdy notebook może składać się z dwóch podstawowych typów komórek:
+   • Code – służących do wykonywania kodu programu,
+   • Markdown – umożliwiających tworzenie opisów, nagłówków, list oraz wzorów
+       matematycznych.
+Podczas zajęć będą wykorzystywane następujące biblioteki:
+   • NumPy – podstaowa biblioteka obliczeniowa języka Python, która
+       wykorzystywana jest do wykonywania operacji numerycznych i stanowi
+       podstawowe narzędzie wykorzystywane w analizie danych i uczeniu
+       maszynowym [2]. Wśród jej głównych cech można wymienić:
+            o Operacje na tablicach wielowymiarowych.
+            o Efektywne operacje numeryczne.
+            o Indeksowanie i wycinanie danych z tablic.
+            o Generowanie liczb losowych o różnych rozkładach.
+            o Obsługa brakujących danych.
+   • Pandas – służy do przechowywania, przetwarzania i analizy danych
+       tabelarycznych [3]. Może być wykorzystywana do wczytywania danych, ich
+       filtrowania i wykonywania podstawowych statystyk opisowych.
+   • Matplotlib – biblioteka wykorzystywana do tworzenia wykresów, m.in.
+       liniowych, punktowych i histogramów, oraz do ich podstawowego
+       formatowania [4]. Wizualizacja danych umożliwia szybsze rozpoznanie
+       zależności między danymi oraz rozkładów danych.
+Notatniki Jupytera wraz z wymienionymi wyżej bibliotekami stanowią podstawę do
+prowadzenia analizy i przetwarzania danych, które później wykorzystywane są w
+algorytmach uczenia maszynowego.
+
+                             Cel laboratorium
+Głównym celem laboratorium jest zapoznanie z podstawowym środowiskiem
+programistycznym Jupyter Notebook oraz językiem Python i bibliotekami NumPy,
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 4 =====
+Pandas oraz Matplotlib, wykorzystywanymi w analizie danych i uczeniu
+maszynowym. Po zakończeniu laboratorium student będzie potrafił uruchomić
+i skonfigurować środowisko Jupyter Notebook, tworzyć i organizować notebooki,
+dokumentować projekty za pomocą komórek Markdown oraz wykonywać
+podstawowe operacje na danych i tworzyć wykresy z wykorzystaniem poznanych
+bibliotek.
+
+                       Instrukcja laboratoryjna
+Ćwiczenie nr 1
+Wykonaj pierwszy projekt w środowisku Jupyter Notebook. Zastosuj polecenia
+podane poniżej:
+   1. Uruchom Jupyter Notebook w przeglądarce internetowej.
+   2. Utwórz nowy projekt wybierając opcję: File → New → Notebook.
+   3. Wybierz rodzaj kernela wykorzystywanego w utworzonym projekcie: Select
+      kernel for: „Untitled.ipynb” → Python 3 (ipykernel).
+   4. Zmień nazwę utworzonenego notatnika na „Lab1”: File → Rename… . Wpisz
+      w pole „New name” nazwę „Lab1” i wybierz opcję „Rename”.
+   5. Następnie naciskając w istniejącą komórkę z kodem lub wybierając opcję
+      „+ (Insert a cel below)” zmień jej typ z Code na Markdown (Rysunek 1)
+      poprzez rozwinięcie listy wyboru „Code” i wybranie opcji „Markdown”.
+      Ewentualnie można wybrać opcję: Run → Cell Type → Change to Markdown
+      Cell Type.
+
+
+
+
+                      Rysunek 1. Zmiana rodzaju komórki.
+  6. Wprowadź w komórce numer ćwiczenia oraz swoje imię i nazwisko.
+  7. Analogicznie utwórz nową komórkę typu Code, która będzie wyświetlała
+     napis „Hello World!” umieszczając w niej fragment kodu:
+print("Hello World!")
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 5 =====
+    8. W celu uruchomienia komórki z kodem bądź komórki tekstowej należy
+       wybrać opcję: Run → Run Selected Cell. Ewentualnie w celu uruchomienia
+       wszystkich komórek, które zawiera notebook Jupytera, należy wykonać Run
+       → Run All Cells.
+Ćwiczenie nr 2
+W ćwiczeniu przedstawione zostaną przykładowe operacje, które można wykonać
+na tablicach wykorzystując bibliotekę NumPy. Korzystając z notebooka Jupytera
+utworzonego w poprzednim ćwczeniu, zastosuj polecenia podane poniżej, wzorując
+się na dołączonym kodzie źródłowym:
+    1. Zaimportuj bibliotekę NumPy.
+import numpy as np
+    2. Utwórz tablicę zawierającą liczby od 1 do 20.
+tablica = np.arange(1, 21)
+tablica
+  3. Wyświetl liczbę wymiarów, rozmiar każdego wymiaru oraz całkowitą liczbę
+     wartości znajdujących się w tablicy.
+# liczba wymiarów
+print(tablica.ndim)
+# rozmiar każdego wymiaru
+print(tablica.shape)
+# całkowita liczba elementów
+print(tablica.size)
+  4. Wyświetl element o 10 indeksie w tablicy.
+tablica[10]
+  5. Oblicz:
+        a. Sumę wszystkich elementów tablicy.
+np.sum(tablica)
+       b. Średnią.
+np.mean(tablica)
+       c. Wartość maksymalną.
+np.max(tablica)
+       d. Wartość minimalną.
+np.min(tablica)
+   6. Stwórz tablicę zawierającą:
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 6 =====
+       a. Dwa ostatnie elementy tablicy.
+nowa_tablica_1 = tablica[-2:]
+nowa_tablica_1
+       b. Elementy o parzystych indeksach.
+nowa_tablica_2 = tablica[::2]
+nowa_tablica_2
+   7. Stwórz tablicę wielowymiarową.
+tablica2D = np.array([
+     [1, 2, 3, 4],
+     [5, 6, 7, 8],
+     [9, 10, 11, 12]
+])
+tablica2D
+  8. Wyświetl drugi wiersz i trzecią kolumnę utworzonej tablicy wielowymiarowej.
+# drugi wiersz
+print(tablica2D[1])
+# trzecia kolumna
+print(tablica2D[:, 2])
+  9. Stwórz tablicę zawierającą 20 liczb losowych z zakresu od 0 do 100.
+tablica_losowe = np.random.randint(0, 101, 20)
+tablica_losowe
+  10. Posortuj malejąco i rosnąco utworzoną tablicę.
+# posortowane malejąco
+tablica_malejaco = np.sort(tablica_losowe)[::-1]
+print(tablica_malejaco)
+# posortowane rosnąco
+tablica_rosnąco = np.sort(tablica_losowe)
+print(tablica_rosnąco)
+Ćwiczenie nr 3
+W ćwiczeniu przedstawione zostaną przykładowe operacje, które można wykonać
+za pomocą biblioteki Pandas. Korzystając z notbooka Jupytera utworzonego
+w poprzednim ćwczeniu, zastosuj polecenia podane poniżej, wzorując się na
+dołączonym kodzie źródłowym:
+   1. Zaimportuj bibliotekę Pandas.
+import pandas as pd
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 7 =====
+  2. Wczytaj dane z pliku „titanic.csv” [6] do ramki danych. Pamiętaj, że
+     wykorzystywany plik powinien znajdować się w tym samym miejscu, gdzie
+     utworzony w laboratorium notatnik.
+titanic = pd.read_csv("titanic.csv")
+titanic
+  3. Wyświetl:
+       a. Pięć pierwszych wierszy.
+titanic.head()
+       b. Liczbę wierszy i kolumn.
+print(titanic.shape)
+print("Liczba wierszy:", titanic.shape[0])
+print(print("Liczba kolumn:", titanic.shape[1]))
+       c. Nazwy kolumn.
+list(titanic.columns)
+       d. Podstawowe statystyki opisowe.
+titanic.describe()
+  4. Sprawdź, czy zbiór zawiera braki danych, jeśli tak określ ich liczbę.
+print(titanic.isnull().any())
+print(titanic.isnull().sum())
+Ćwiczenie nr 4
+W ćwiczeniu przedstawione zostaną przykładowe operacje, które można wykonać
+za pomocą biblioteki Matplotlib. Korzystając z notbooka Jupytera utworzonego
+w poprzednim ćwczeniu, zastosuj polecenia podane poniżej, wzorując się na
+dołączonym kodzie źródłowym:
+   1. Analiza danych będzie wykonana na danych zawartych w pliku „titanic.csv”
+      wykorzystywanego w poprzednim zadaniu, dlatego też nie trzeba ponownie
+      importować biblioteki Pandas i wczytywać danych z pliku do ramki danych.
+   2. Zaimportuj bibliotekę Matplotlib.
+import matplotlib.pyplot as plt
+   3. Na podstawie danych zawartych w pliku „titanic.csv” wykonaj następujące
+      wykresy, pamiętając, że każdy wykres powinien zawierać tytuł, opis osi
+      i legendę (jeśli jest taka potrzeba), dodatkowo każdy wykres powinien być
+      zapisany w formacie PNG:
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 8 =====
+       a. Wykres liniowy przedstawiający cenę biletów dla pierwszych
+          15 rekordów.
+plt.figure(figsize=(8,5))
+
+plt.plot(titanic["Fare"].head(15),
+         marker='o',
+         linestyle='-',
+         label="Cena biletu")
+
+plt.title("Cena biletu pierwszych 15 pasażerów")
+plt.xlabel("Numer pasażera")
+plt.ylabel("Cena biletu")
+plt.legend()
+
+plt.savefig("wykres_liniowy.png")
+plt.show()
+       b. Wykres punktowy zależności wieku od ceny biletu.
+plt.figure(figsize=(8,5))
+
+plt.scatter(titanic["Age"], titanic["Fare"],
+label="Pasażerowie")
+
+plt.title("Wiek a cena biletu")
+plt.xlabel("Wiek")
+plt.ylabel("Cena biletu")
+plt.legend()
+
+plt.savefig("wykres_punktowy.png")
+plt.show()
+       c. Histogram wieku pasażerów.
+plt.figure(figsize=(8,5))
+
+plt.hist(titanic["Age"].dropna(), bins=15, label="Wiek")
+
+plt.title("Histogram wieku pasażerów")
+plt.xlabel("Wiek")
+
+
+
+
+            Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+          FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+          "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 9 =====
+plt.ylabel("Liczba pasażerów")
+plt.legend()
+
+plt.savefig("histogram.png")
+plt.show()
+
+                        Ćwiczenia samodzielne
+Ćwiczenie nr 1
+Wykonaj ćwiczenie z wykorzystaniem biblioteki NumPy, obejmujące tworzenie
+i analizę tablic oraz wykonywanie podstawowych operacji na danych. Ćwiczenie
+należy zrealizować w nowym notatniku Jupyter. Kod programu powinien być
+zapisany w komórkach typu Code, natomiast opisy i komentarze w komórkach typu
+Markdown. Wykonane ćwiczenie powinno zawierać następujące elementy:
+    1. Zaimportowanie bibliotekę NumPy.
+    2. Utworzenie tablicy zawierającej liczby od 10 do 50.
+    3. Wyświetlenie liczby wymiarów, rozmiaru tablicy oraz liczby jej elementów.
+    4. Obliczenie sumy elementów, średniej, wartości maksymalnej, wartości
+        minimalnej, mediany oraz odchylenia standardowego.
+    5. Utworzenie nowej tablicy zawierającej 20 ostatnich elementów i elementy
+        o nieparzystych indeksacj.
+    6. Wygenerowanie tablicy 50 liczb losowych z zakresu od 1 do 100.
+    7. Posortowanie wygenerowanej tablicy rosnąco i malejąco.
+    8. Obliczenie mediany i odchylenia standardowego wygenerowanej tablicy.
+    9. Interpretacja uzyskanych wyników i przedstawienie krótkich wniosków.
+Ćwiczenie nr 2
+Wykonaj analizę danych zawartych w pliku „fuel.csv” [7]. Dane te przekazują
+informacje o pojazdach, takie jak marka, model, parametry silnika, zużycie paliwa
+oraz emisja CO2. Ćwiczenie powinno być zrealizowane w nowym notatniku
+Jupytera, kod powinien być wykonany w komórkach typu Code, a wszystkie
+komentarze w komórkach typu Markdown. Wykonana analiza powinna zawierać
+następujące elementy:
+    1. Zaimportowanie bibliotek Pandas oraz Matplotlib.
+    2. Wczytaj zbiór danych z pliku „fuel.csv”.
+    3. Wyświetlenie pierwszych pięć rekordów zbioru danych.
+    4. Wyświetlenie liczby wierszy i kolumn oraz nazwy wszystkich kolumn.
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 10 =====
+5. Wyświetlenie podstawowe statystyki opisowe dla danych liczbowych.
+6. Sprawdzenie, czy zbiór danych zawiera brakujące wartości. Jeśli tak,
+    wyświetlić liczbę brakujących wartości dla każdej kolumny.
+7. Wykonanie wykresu liniowy przedstawiającego łączne zużycie paliwa dla
+    pierwszych 20 samochodów. Wykres powinien zawierać:
+       a. tytuł,
+       b. opis osi X,
+       c. opis osi Y,
+       d. legendę.
+8. Wykonanie wykres punktowy przedstawiający zależność pomiędzy
+    pojemnością silnika a emisją CO2. Wykres powinien zawierać:
+       a. tytuł,
+       b. opis osi X,
+       c. opis osi Y,
+       d. legendę.
+9. Wykonanie histogram przedstawiający rozkład emisji CO2. Wykres powinien
+    zawierać:
+       a. tytuł,
+       b. opis osi X,
+       c. opis osi Y,
+       d. legendę.
+10. Wszystkie utworzone wykresy powinny być zapisane w formacie PNG.
+11. Opisanie poszczególnych wykresów i przedstawienie wniosków
+    wynikających z analizy danych.
+
+                       Pytania pomocnicze
+1. Jak stworzyć i uruchomić notatnik Jupytera?
+2. Czym się różnią NumPy, Pandas i Matplotlib oraz jakie są ich zastosowania?
+3. Czym różni się tablica NumPy od standardowej listy w Pythonie?
+4. Jakie informacje można uzyskać za pomocą atrybutów shape, size i ndim?
+5. Co to jest DataFrame?
+6. Jakie typy wykresów można stworzyć za pomocą biblioteki Matplotlib?
+
+
+
+
+         Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+       FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+       "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+===== Laboratorium.pdf STRONA 11 =====
+                                Podsumowanie
+Podczas laboratorium studenci zapoznali się ze środowiskiem Jupyter Notebook
+oraz bibliotekami NumPy, Pandas i Matplotlib, zdobywając podstawowe
+umiejętności przetwarzania, analizy i wizualizacji danych w języku Python.
+
+                                    Literatura
+[1] Dokumentacja programu Jupyther Notebook, https://jupyter-
+notebook.readthedocs.io/en/latest/ [dostępne: 06.07.2026].
+[2] Dokumentacja biblioteki NumPy, https://numpy.org/doc/ [dostępne:
+06.07.2026].
+[3] Dokumentacja biblioteki Pandas, https://pandas.pydata.org/docs/ [dostępne:
+06.07.2026].
+[4] Dokumentacja biblioteki Matplotlib, https://matplotlib.org/stable/index.html
+[dostępne: 06.07.2026].
+[5] Dokumentacja języka Python, https://docs.python.org/3 [dostępne:
+06.07.2026].
+[6] Zbiór „Titanic Dataset”, https://www.kaggle.com/datasets/yasserh/titanic-
+dataset dostępne: 06.07.2026].
+[7] Zbiór „Fuel Dataset”, https://www.kaggle.com/datasets/divanshu22/fuel-
+dataset [dostępne: 06.07.2026].
+
+
+
+
+             Projekt współfinansowany ze środków Unii Europejskiej w ramach:
+           FUNDUSZE EUROPEJSKIE DLA ROZWOJU SPOŁECZNEGO 2021-2027 (FERS)
+           "POLLUB z nami nowoczesne technologie" FERS.01.05-IP.08-0319/23-00
+
