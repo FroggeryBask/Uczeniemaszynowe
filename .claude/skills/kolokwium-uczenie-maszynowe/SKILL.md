@@ -2,7 +2,7 @@
 name: kolokwium-uczenie-maszynowe
 description: Rozwiązuje zadania i odpowiada na pytania z kolokwium z Uczenia Maszynowego (Lab1–4: Jupyter, NumPy, Pandas, Matplotlib, analiza i przetwarzanie danych, braki, kodowanie, skalowanie, IQR, korelacja, SelectKBest, podział train/test, ekstrakcja cech z tabel/tekstu NLTK/obrazów OpenCV/szeregów czasowych, PCA, regresja logistyczna, metryki, macierz pomyłek, ROC/AUC, także nieznany „podziurawiony” zbiór + regresja). Zwraca wyłącznie kod Pythona w stylu z laboratoriów.
 argument-hint: <treść zadania lub pytania>
-allowed-tools: Read, Grep, Glob
+allowed-tools: Read, Grep, Glob, Bash(python3 .claude/skills/kolokwium-uczenie-maszynowe/dopisz.py*), Bash(python .claude/skills/kolokwium-uczenie-maszynowe/dopisz.py*)
 ---
 
 # Kolokwium: Uczenie Maszynowe
@@ -10,12 +10,13 @@ allowed-tools: Read, Grep, Glob
 Treść zadania lub pytania: $ARGUMENTS
 
 ## Źródła
-1. Repozytorium kolokwium (katalog główny, w którym działa Claude). Jeśli bieżący katalog nie zawiera `Laboratorium.pdf`, użyj `/home/gabriela/Downloads/kolos uczenie maszynowe 2/`.
+1. Wyłącznie bieżący katalog, w którym uruchomiono Claude (wszystkie ścieżki względne). Nie czytaj i nie zapisuj plików spoza niego.
 2. Najpierw przeczytaj `.claude/skills/kolokwium-uczenie-maszynowe/MAPA.md`, czyli mapę: który lab, które ćwiczenie, strony PDF, kluczowe funkcje, fakty o zbiorach.
 3. Szczegóły i dokładny kod z instrukcji znajdziesz w `.claude/skills/kolokwium-uczenie-maszynowe/teksty/Lab{1,2,3,4}.txt` (znaczniki `===== Laboratorium.pdf STRONA X =====`). Grepuj po nazwach funkcji lub zmiennych. Wzory i rysunki sprawdzaj w `Laboratorium.pdf` (Read z `pages`).
 4. Gotowe rozwiązania ćwiczeń: `lab1rozwiazanie.ipynb` … `lab4rozwiazanie.ipynb`. Grepuj po nazwie zbioru lub funkcji, nie czytaj całych plików. Uwaga na znane błędy rozwiązań opisane w MAPA.md: nie kopiuj ich.
 5. Nieznany zbiór z brakami (generowany przez prowadzącego) → procedura **A0–A15** na górze `notatnik.ipynb`. Kolejne klocki (wykresy, IQR, PCA, metryki, `class_weight`, próg, GridSearch) są w `klocki_kolokwium.ipynb`, numeracja w MAPA.md.
-6. Jeśli `kolokwium.ipynb` w katalogu głównym istnieje i nie jest pusty, przeczytaj go i kontynuuj: nie powtarzaj importów ani wczytywania danych, które już tam są, i używaj tych samych nazw zmiennych.
+6. **`kolokwium.ipynb`** (w bieżącym katalogu): na górze najpewniej jest instrukcja i opis zbioru danych (kolumny, cel, plik). Przy pierwszym wywołaniu przeczytaj początkowe komórki i trzymaj się tej instrukcji (nazwy plików, kolumn, numeracja zadań, wymagane metody) ponad domyślne założenia z labów.
+7. **`test3.ipynb`**: tu trafiają odpowiedzi. Jeśli istnieje, przeczytaj go przed rozwiązaniem i kontynuuj: nie powtarzaj importów ani wczytywania danych, które już tam są (ani w `kolokwium.ipynb`), używaj tych samych nazw zmiennych.
 
 Czytaj tylko to, czego potrzebujesz, bo liczy się szybkość. Nie czytaj całego PDF-a ani całych notatników.
 
@@ -31,6 +32,18 @@ Czytaj tylko to, czego potrzebujesz, bo liczy się szybkość. Nie czytaj całeg
 - ROC/AUC licz z `predict_proba(...)[:, 1]`, nigdy z `predict`. Obraz z OpenCV przed `plt.imshow` konwertuj `cv2.cvtColor(img, cv2.COLOR_BGR2RGB)`. Do PCA zawsze najpierw `StandardScaler`.
 - Kod ma działać od razu w Jupyterze: kompletny, z potrzebnymi importami (o ile nie ma ich w `kolokwium.ipynb`), bez placeholderów.
 - Pytania teoretyczne opieraj na definicjach z labów (sekcje „Wprowadzenie, tematyka zajęć” i „Pytania pomocnicze”, strony w MAPA.md). Uzasadnienia wyboru metod i metryk oraz wnioski (laby wymagają ich w komórkach Markdown) zapisuj jako komentarze wyjaśniające.
+
+## ZAPIS DO test3.ipynb (przy każdym wywołaniu)
+Gotowy kod doklej na końcu `test3.ipynb` (plik zostanie utworzony, jeśli go nie ma) poleceniem:
+
+python3 .claude/skills/kolokwium-uczenie-maszynowe/dopisz.py test3.ipynb <<'KOD'
+...kod...
+KOD
+
+(Na Windowsie, jeśli `python3` nie istnieje, to samo z `python` zamiast `python3`.)
+
+- Jedno wywołanie = jedna komórka kodu. Wolno podzielić na osobne komórki tylko według zadań (`#zadanie 1`, `#zadanie 2`…), wstawiając między nimi linię `#%%`. Podpunktów (a, b, c…) nigdy nie dziel na osobne komórki, żeby całe zadanie dało się przekleić jednym blokiem.
+- Nie edytuj ani nie usuwaj wcześniejszych komórek `test3.ipynb` i nie zmieniaj `kolokwium.ipynb`.
 
 ## FORMAT ODPOWIEDZI (bezwzględnie)
 Odpowiedź to WYŁĄCZNIE kod Pythona. Bez żadnego tekstu przed kodem ani po nim, bez wyjaśnień, bez nagłówków i bez płotków markdown (```).

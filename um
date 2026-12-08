@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Odpala Claude Code (z subskrypcji, nie z API) w folderze, w którym leży ten skrypt.
+#   um                  -> nowe okno terminala z interaktywnym Claude (odłączone od bieżącej konsoli)
+#   um "treść zadania"  -> nowe okno, od razu uruchamia skill z tą treścią
+#   um -b "treść"       -> w tle bez okna (claude -p); wynik doklejany do test3.ipynb, log w .um.log
+#   ./um --install      -> dodaje alias `um` do ~/.zshrc i ~/.bashrc (raz na każdym komputerze)
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+cd "$DIR"
+
+if [[ "${1:-}" == "--install" ]]; then
+  for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
+    [[ -f "$rc" ]] || continue
+    sed -i '/^alias um=/d' "$rc"
+    printf "alias um=%q\n" "$DIR/um" >>"$rc"
+    echo "dodano alias um do $rc"
+  done
+  echo "otwórz nowy terminal albo wpisz: source ~/.zshrc"
+  exit 0
+fi
+
+# bez klucza API -> Claude używa zalogowanego konta (subskrypcji)
+unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
+CLAUDE="$(command -v claude || echo "$HOME/.local/bin/claude")"
+[[ -x "$CLAUDE" ]] || { echo "brak claude - zainstaluj Claude Code i zaloguj się (claude, potem /login)"; exit 1; }
+SKILL="/kolokwium-uczenie-maszynowe"
+TOOLS='Read Grep Glob Bash(python3 .claude/skills/kolokwium-uczenie-maszynowe/dopisz.py*)'
+
+if [[ "${1:-}" == "-b" ]]; then
+  shift
+  [[ $# -gt 0 ]] || { echo "podaj treść: um -b \"...\""; exit 1; }
+  setsid nohup "$CLAUDE" -p "$SKILL $*" --allowedTools "$TOOLS" >>"$DIR/.um.log" 2>&1 </dev/null &
+  echo "uruchomiono w tle (PID $!), log: $DIR/.um.log"
+  exit 0
+fi
+
+CMD=("$CLAUDE")
+[[ $# -gt 0 ]] && CMD+=("$SKILL $*")
+
+launch() { setsid nohup "$@" >/dev/null 2>&1 </dev/null & disown || true; }
+
+if command -v ptyxis >/dev/null; then
+  launch ptyxis --new-window -d "$DIR" -- "${CMD[@]}"
+elif command -v gnome-terminal >/dev/null; then
+  launch gnome-terminal --working-directory="$DIR" -- "${CMD[@]}"
+elif command -v konsole >/dev/null; then
+  launch konsole --workdir "$DIR" -e "${CMD[@]}"
+elif command -v kitty >/dev/null; then
+  launch kitty --directory "$DIR" "${CMD[@]}"
+elif command -v alacritty >/dev/null; then
+  launch alacritty --working-directory "$DIR" -e "${CMD[@]}"
+elif command -v xterm >/dev/null; then
+  launch xterm -e "${CMD[@]}"
+elif command -v tmux >/dev/null; then
+  tmux new-session -d -s um -c "$DIR" "${CMD[@]}" && echo "uruchomiono w tmux: tmux attach -t um"
+else
+  echo "nie znaleziono emulatora terminala - użyj: um -b \"treść\""; exit 1
+fi
